@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "disco_fever",
+    "title": "Disco Fever",
+    "desc": "Saturday Night disco groove & sky-point",
+    "duration_s": 7.5,
+    "frames": 225,
+    "no_fall": 19,
+    "strict_pos": 19,
+    "mean_err_cm": 6.2,
+    "per_body_cm": {}
+  },
+  {
+    "slug": "orange_justice",
+    "title": "Orange Justice",
+    "desc": "High-energy viral arm-swing & knee bounce",
+    "duration_s": 7.5,
+    "frames": 225,
+    "no_fall": 19,
+    "strict_pos": 18,
+    "mean_err_cm": 12.7,
+    "per_body_cm": {}
+  },
+  {
+    "slug": "ymca",
+    "title": "YMCA",
+    "desc": "Iconic overhead Y-M-C-A letter choreography",
+    "duration_s": 7.5,
+    "frames": 225,
+    "no_fall": 19,
+    "strict_pos": 19,
+    "mean_err_cm": 6.0,
+    "per_body_cm": {}
+  },
+  {
+    "slug": "macarena",
+    "title": "Macarena",
+    "desc": "Synchronized Macarena arm sequence & hip pop",
+    "duration_s": 7.5,
+    "frames": 225,
+    "no_fall": 19,
+    "strict_pos": 19,
+    "mean_err_cm": 5.9,
+    "per_body_cm": {}
+  },
+  {
+    "slug": "floss",
+    "title": "Floss",
+    "desc": "Fast counter-phase hip & arm floss swing",
+    "duration_s": 7.3,
+    "frames": 218,
+    "no_fall": 19,
+    "strict_pos": 18,
+    "mean_err_cm": 8.7,
+    "per_body_cm": {}
+  },
+  {
+    "slug": "goated_groove",
+    "title": "Goated Groove",
+    "desc": "Rhythmic party groove & head-nod bounce",
+    "duration_s": 7.5,
+    "frames": 225,
+    "no_fall": 19,
+    "strict_pos": 19,
+    "mean_err_cm": 5.5,
+    "per_body_cm": {}
+  },
+  {
+    "slug": "beyonce",
+    "title": "Pop Groove",
+    "desc": "Crisp rhythmic pop choreography (5.3 cm err)",
+    "duration_s": 7.5,
+    "frames": 225,
+    "no_fall": 19,
+    "strict_pos": 19,
+    "mean_err_cm": 5.3,
+    "per_body_cm": {}
+  },
+  {
+    "slug": "wednesday",
+    "title": "Wednesday",
+    "desc": "Theatrical arm-wave & stage-travel dance",
+    "duration_s": 7.5,
+    "frames": 225,
+    "no_fall": 19,
+    "strict_pos": 18,
+    "mean_err_cm": 7.8,
+    "per_body_cm": {}
+  },
+  {
+    "slug": "fright_funk",
+    "title": "Fright Funk",
+    "desc": "Energetic funky footwork & upper-body pops",
+    "duration_s": 7.5,
+    "frames": 225,
+    "no_fall": 19,
+    "strict_pos": 15,
+    "mean_err_cm": 13.3,
+    "per_body_cm": {}
+  },
+  {
+    "slug": "chicken_dance",
+    "title": "Chicken Dance",
+    "desc": "Playful wing-flaps, claps & deep knee dips",
+    "duration_s": 6.9,
+    "frames": 207,
+    "no_fall": 19,
+    "strict_pos": 18,
+    "mean_err_cm": 5.9,
+    "per_body_cm": {}
+  }
+]

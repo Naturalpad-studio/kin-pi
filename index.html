@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kin-Π: Physics-Normalized Policies for Zero-Shot Humanoid Control</title>
+  <meta name="description" content="Trained on 40 humans and 6 robots in under 6 hours on one RTX 4070, Kin-Pi zero-shot generalizes to 12 unseen humanoid robots spanning 16.1-171.7 kg and 12-52 DoFs.">
+  <meta name="author" content="Mohamed Adjel">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kin-Π: Physics-Normalized Policies for Zero-Shot Humanoid Control">
+  <meta property="og:description" content="Exact physical normalization enables zero-shot cross-embodiment humanoid whole-body control from a single GPU.">
+  <meta property="og:image" content="media/candidates/disco_fever.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Resource hints for fast LCP studio poster & typography -->
+  <link rel="preload" as="image" href="media/candidates/disco_fever.webp" fetchpriority="high" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap">
+
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script type="module" src="app.js?v=3"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+        <span class="brand-badge" aria-hidden="true">Π</span>
+        <span>Kin-Π</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#motions">Validation</a></li>
+          <li><a href="#method">Method</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#robustness">Robustness</a></li>
+          <li><a href="#citation">BibTeX</a></li>
+          <li><a href="https://github.com/Naturalpad-studio/kin-pi" class="nav-cta" target="_blank" rel="noopener noreferrer">Code &amp; Weights</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Top sentinel for sticky header glass transition -->
+    <div id="nav-sentinel" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         Hero Section — Seamless Panoramic Architectural Studio Stage (19 Bodies)
+         ==================================================================== -->
+    <section id="top" class="hero" aria-labelledby="paper-title">
+      <div class="container hero-inner">
+        <div class="hero-top">
+          <p class="hero-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            Zero-Shot Cross-Embodiment Humanoid Control
+          </p>
+          <h1 id="paper-title">Kin-Π: Physics-Normalized Policies for Zero-Shot Humanoid Control</h1>
+          <p class="hero-subtitle">
+            Trained on 40 humans and 6 robots in under 6 hours on one RTX 4070, Kin-Π zero-shot generalizes to 12 unseen humanoid robots spanning 16.1–171.7 kg and 12–52 active joints.
+          </p>
+
+          <div class="hero-meta-row">
+            <div class="hero-authors">
+              <span class="author-name">Mohamed Adjel</span>
+              <span class="author-sep" aria-hidden="true">·</span>
+              <a class="author-affil-brand" href="https://www.naturalpad.fr/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/naturalpad-mark.webp" alt="" class="affil-mark" width="20" height="20">
+                <span>NaturalPad</span>
+              </a>
+              <span class="author-sep" aria-hidden="true">·</span>
+              <a class="author-email" href="mailto:mohamed.adjel@naturalpad.fr">mohamed.adjel@naturalpad.fr</a>
+            </div>
+            <div class="hero-actions">
+              <a href="https://github.com/Naturalpad-studio/kin-pi" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
+                </svg>
+                <span>Code &amp; Weights</span>
+              </a>
+              <span class="btn btn--soon" aria-label="Paper PDF coming soon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                <span>Paper · Coming soon</span>
+              </span>
+              <a href="#motions" class="btn btn--glass">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+                <span>Validation Motions</span>
+              </a>
+              <a href="#results" class="btn btn--glass">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="18" y1="20" x2="18" y2="10"/>
+                  <line x1="12" y1="20" x2="12" y2="4"/>
+                  <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+                <span>Benchmarks</span>
+              </a>
+              <a href="#citation" class="btn btn--glass">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M10 11H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3a1 1 0 0 1 1 1v5c0 2.5-1.5 4.5-4 5.5"/>
+                  <path d="M20 11h-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3a1 1 0 0 1 1 1v5c0 2.5-1.5 4.5-4 5.5"/>
+                </svg>
+                <span>BibTeX</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stage-shell">
+        <div class="hero-media">
+          <video
+            id="hero-dance-video"
+            class="hero-video"
+            autoplay
+            loop
+            muted
+            playsinline
+            width="1280"
+            height="720"
+            poster="media/candidates/disco_fever.webp"
+            aria-hidden="true"
+          >
+            <source src="media/candidates/disco_fever.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <div class="container hero-stage-overlay">
+          <div class="hero-stage-bar">
+            <div class="stage-pill">
+              <span id="hero-dance-status">Trained on 40 humans and 6 robots, zero-shot generalizing to 12 unseen robots · <em>Disco Fever</em></span>
+            </div>
+            <div class="hero-media-controls">
+              <button type="button" id="hero-next-dance" class="btn btn--glass btn--mini">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polygon points="5 4 15 12 5 20 5 4"/>
+                  <line x1="19" y1="5" x2="19" y2="19"/>
+                </svg>
+                <span>Next dance</span>
+              </button>
+              <button type="button" id="hero-video-toggle" class="btn btn--glass btn--mini">
+                <svg data-icon="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4" width="4" height="16" rx="1"/>
+                  <rect x="14" y="4" width="4" height="16" rx="1"/>
+                </svg>
+                <svg data-icon="play" viewBox="0 0 24 24" fill="currentColor" hidden aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                <span data-label>Pause animation</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-dance-strip" role="group" aria-label="Switch hero welcome dance">
+            <span class="hero-dance-label">Welcome showcase:</span>
+            <button type="button" class="hero-dance-pill" data-slug="disco_fever" data-title="Disco Fever" aria-pressed="true">1. Disco Fever</button>
+            <button type="button" class="hero-dance-pill" data-slug="orange_justice" data-title="Orange Justice" aria-pressed="false">2. Orange Justice</button>
+            <button type="button" class="hero-dance-pill" data-slug="ymca" data-title="YMCA" aria-pressed="false">3. YMCA</button>
+            <button type="button" class="hero-dance-pill" data-slug="macarena" data-title="Macarena" aria-pressed="false">4. Macarena</button>
+            <button type="button" class="hero-dance-pill" data-slug="floss" data-title="Floss" aria-pressed="false">5. Floss</button>
+            <button type="button" class="hero-dance-pill" data-slug="goated_groove" data-title="Goated Groove" aria-pressed="false">6. Goated Groove</button>
+            <button type="button" class="hero-dance-pill" data-slug="beyonce" data-title="Pop Groove" aria-pressed="false">7. Pop Groove</button>
+            <button type="button" class="hero-dance-pill" data-slug="wednesday" data-title="Wednesday" aria-pressed="false">8. Wednesday</button>
+            <button type="button" class="hero-dance-pill" data-slug="fright_funk" data-title="Fright Funk" aria-pressed="false">9. Fright Funk</button>
+            <button type="button" class="hero-dance-pill" data-slug="chicken_dance" data-title="Chicken Dance" aria-pressed="false">10. Chicken Dance</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-bottom">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-value">3.25M</div>
+            <div class="kpi-label">Parameters · &lt; 6 h on one RTX 4070 (12 GiB)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">95.0%</div>
+            <div class="kpi-label">Zero-shot no-fall across 12 unseen robots (100 clips)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">16.1–171.7 kg</div>
+            <div class="kpi-label">10.7× mass span · 12–52 active body DoFs</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">100% (36/36)</div>
+            <div class="kpi-label">30 s continuous walking across unseen humanoids</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 1: TL;DR
+         ==================================================================== -->
+    <section id="tldr" class="section section--tldr">
+      <div class="container">
+        <div class="tldr-box">
+          <div class="tldr-head">
+            <p class="section-eyebrow">TL;DR</p>
+            <h2>General-Purpose Whole-Body Control From Exact Physics Normalization</h2>
+          </div>
+          <div class="tldr-grid">
+            <div class="tldr-item">
+              <h3>Why policies break across robots</h3>
+              <p>Public humanoid models share the same bipedal physics, yet differ in arbitrary URDF/MJCF choices: metric units, floating-base placement (pelvis vs. torso), joint-axis signs, and DoF count.</p>
+            </div>
+            <div class="tldr-item">
+              <h3>Trained on diverse motions</h3>
+              <p>One 3.25M-parameter policy trained in under 6 hours on a single RTX 4070 handles walking, running, sprints, vertical jumps, deep squats, warrior lunges, and everyday motions. The dance stage above is a synchronized welcome showcase.</p>
+            </div>
+            <div class="tldr-item">
+              <h3>Zero-shot across 12 unseen robots</h3>
+              <p>Removing scale, sign, and root ambiguities by construction reaches <strong>95.0%</strong> no-fall completion (<strong>83.7%</strong> strict pose tracking) across 12 unseen robots on 100 held-out clips, spanning 16.1–171.7 kg and 12–52 active joints without fine-tuning.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 2: Held-Out Validation Motions Across All 19 Embodiments
+         ==================================================================== -->
+    <section id="motions" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Held-Out Test Set Rollouts</p>
+          <h2>Zero-Shot Validation Across Diverse Motions</h2>
+          <p class="section-lead">
+            Every card below shows a real 960 Hz closed-loop MuJoCo rollout on a held-out validation clip (vertical jumps, fast sprints, brisk runs, deep squats, warrior lunges, and ballet hops never seen during training) driven by the same shared Kin-Π policy.
+          </p>
+        </div>
+
+        <div class="roster-header roster-header--compact">
+          <p id="roster-status" class="table-card-note" aria-live="polite">
+            Showing all 18 humanoid robots and a held-out human on validation motions.
+          </p>
+          <div class="filter-pills" role="group" aria-label="Filter validation embodiments by training visibility">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-filter="unseen" aria-pressed="false">Robot unseen at training (12)</button>
+            <button type="button" class="filter-pill" data-filter="seen" aria-pressed="false">Robot seen at training (6)</button>
+            <button type="button" class="filter-pill" data-filter="human" aria-pressed="false">Human</button>
+          </div>
+        </div>
+
+        <div class="val-grid">
+          <!-- Held-Out SOMA-X Anatomical Human -->
+          <article class="robot-card val-card" data-split="human">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/soma-human_brisk-run.webp">
+                <source src="media/validation/soma-human_brisk-run.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Brisk Run · 5.3 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">SOMA-X Human</h3>
+                <span class="robot-badge robot-badge--human">Unseen human</span>
+              </div>
+              <p class="robot-specs">68.1 kg · 52 DoF · L = 1.04 m</p>
+            </div>
+          </article>
+
+          <!-- Robots unseen at training (12) -->
+          <article class="robot-card val-card" data-split="unseen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/berkeley-humanoid_walking.webp">
+                <source src="media/validation/berkeley-humanoid_walking.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Walking · 5.4 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">Berkeley Humanoid</h3>
+                <span class="robot-badge robot-badge--unseen">Unseen at training</span>
+              </div>
+              <p class="robot-specs">16.1 kg · 12 DoF · L = 0.57 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="unseen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/atlas_warrior2-lunge.webp">
+                <source src="media/validation/atlas_warrior2-lunge.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Warrior II Lunge · 8.1 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">Atlas</h3>
+                <span class="robot-badge robot-badge--unseen">Unseen at training</span>
+              </div>
+              <p class="robot-specs">171.7 kg · 27 DoF · L = 0.94 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="unseen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/booster-t1_warrior1-hold.webp">
+                <source src="media/validation/booster-t1_warrior1-hold.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Warrior I Hold · 1.9 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">Booster T1</h3>
+                <span class="robot-badge robot-badge--unseen">Unseen at training</span>
+              </div>
+              <p class="robot-specs">31.6 kg · 23 DoF · L = 0.56 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="unseen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/engineai-pm01_vertical-jump.webp">
+                <source src="media/validation/engineai-pm01_vertical-jump.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Vertical Jump · 15.1 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">EngineAI PM01</h3>
+                <span class="robot-badge robot-badge--unseen">Unseen at training</span>
+              </div>
+              <p class="robot-specs">40.9 kg · 24 DoF · L = 0.82 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="unseen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/agibot-x2_brisk-run.webp">
+                <source src="media/validation/agibot-x2_brisk-run.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Brisk Run · 10.1 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">AgiBot X2</h3>
+                <span class="robot-badge robot-badge--unseen">Unseen at training</span>
+              </div>
+              <p class="robot-specs">44.8 kg · 31 DoF · L = 0.68 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="unseen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/tienkung_deep-squats.webp">
+                <source src="media/validation/tienkung_deep-squats.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Deep Squats · 3.4 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">TienKung</h3>
+                <span class="robot-badge robot-badge--unseen">Unseen at training</span>
+              </div>
+              <p class="robot-specs">61.8 kg · 20 DoF · L = 0.99 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="unseen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/pndbotics-adam-lite_warrior2-lunge.webp">
+                <source src="media/validation/pndbotics-adam-lite_warrior2-lunge.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Warrior II Lunge · 8.0 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">PND Adam Lite</h3>
+                <span class="robot-badge robot-badge--unseen">Unseen at training</span>
+              </div>
+              <p class="robot-specs">58.2 kg · 25 DoF · L = 0.93 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="unseen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/skeleton-torque_deep-squats.webp">
+                <source src="media/validation/skeleton-torque_deep-squats.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Deep Squats · 4.9 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">SkeletonTorque</h3>
+                <span class="robot-badge robot-badge--unseen">Unseen at training</span>
+              </div>
+              <p class="robot-specs">86.6 kg · 23 DoF · L = 0.97 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="unseen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/unitree-r1_fast-sprint.webp">
+                <source src="media/validation/unitree-r1_fast-sprint.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Fast Sprint · 10.9 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">Unitree R1</h3>
+                <span class="robot-badge robot-badge--unseen">Unseen at training</span>
+              </div>
+              <p class="robot-specs">28.9 kg · 24 DoF · L = 0.74 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="unseen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/unitree-g1-nowaist_deep-squats.webp">
+                <source src="media/validation/unitree-g1-nowaist_deep-squats.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Deep Squats · 2.9 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">G1 (No Waist)</h3>
+                <span class="robot-badge robot-badge--unseen">Unseen at training</span>
+              </div>
+              <p class="robot-specs">33.3 kg · 26 DoF · L = 0.79 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="unseen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/unitree-g1-nowrist_overhead-reach.webp">
+                <source src="media/validation/unitree-g1-nowrist_overhead-reach.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Overhead Reach · 6.5 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">G1 (No Wrist)</h3>
+                <span class="robot-badge robot-badge--unseen">Unseen at training</span>
+              </div>
+              <p class="robot-specs">33.3 kg · 23 DoF · L = 0.79 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="unseen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/fourier-gr1t2_balance-reach.webp">
+                <source src="media/validation/fourier-gr1t2_balance-reach.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Balance &amp; Reach · 10.4 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">Fourier GR1T2</h3>
+                <span class="robot-badge robot-badge--unseen">Unseen at training</span>
+              </div>
+              <p class="robot-specs">54.0 kg · 32 DoF · L = 0.95 m</p>
+            </div>
+          </article>
+
+          <!-- Robots seen at training (6) -->
+          <article class="robot-card val-card" data-split="seen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/unitree-g1_fast-sprint.webp">
+                <source src="media/validation/unitree-g1_fast-sprint.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Fast Sprint · 12.4 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">Unitree G1</h3>
+                <span class="robot-badge robot-badge--seen">Seen at training</span>
+              </div>
+              <p class="robot-specs">33.3 kg · 29 DoF · L = 0.79 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="seen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/fourier-n1_brisk-run.webp">
+                <source src="media/validation/fourier-n1_brisk-run.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Brisk Run · 5.2 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">Fourier N1</h3>
+                <span class="robot-badge robot-badge--seen">Seen at training</span>
+              </div>
+              <p class="robot-specs">39.7 kg · 23 DoF · L = 0.70 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="seen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/unitree-h1_warrior2-hold.webp">
+                <source src="media/validation/unitree-h1_warrior2-hold.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Warrior II Hold · 4.4 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">Unitree H1</h3>
+                <span class="robot-badge robot-badge--seen">Seen at training</span>
+              </div>
+              <p class="robot-specs">51.4 kg · 19 DoF · L = 1.04 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="seen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/unitree-h1-2_warrior2-hold.webp">
+                <source src="media/validation/unitree-h1-2_warrior2-hold.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Warrior II Hold · 4.0 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">Unitree H1-2</h3>
+                <span class="robot-badge robot-badge--seen">Seen at training</span>
+              </div>
+              <p class="robot-specs">67.0 kg · 27 DoF · L = 1.03 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="seen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/apptronik-apollo_deep-squats.webp">
+                <source src="media/validation/apptronik-apollo_deep-squats.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Deep Squats · 4.0 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">Apptronik Apollo</h3>
+                <span class="robot-badge robot-badge--seen">Seen at training</span>
+              </div>
+              <p class="robot-specs">80.9 kg · 32 DoF · L = 1.08 m</p>
+            </div>
+          </article>
+
+          <article class="robot-card val-card" data-split="seen">
+            <div class="val-media">
+              <video class="val-video" loop muted playsinline preload="metadata" width="512" height="384" poster="media/validation/pal-talos_ballet-hops.webp">
+                <source src="media/validation/pal-talos_ballet-hops.mp4" type="video/mp4">
+              </video>
+              <span class="val-motion-tag">Ballet Hops · 12.9 cm</span>
+            </div>
+            <div class="robot-body">
+              <div class="val-title-row">
+                <h3 class="robot-name">PAL Talos</h3>
+                <span class="robot-badge robot-badge--seen">Seen at training</span>
+              </div>
+              <p class="robot-specs">94.0 kg · 32 DoF · L = 1.08 m</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 2: Abstract
+         ==================================================================== -->
+    <section id="abstract" class="section section--tinted">
+      <div class="container--prose">
+        <div class="section-header section-header--center">
+          <p class="section-eyebrow">Abstract</p>
+          <h2>Physics First, Not Brute-Force Morphology Randomization</h2>
+        </div>
+        <div class="abstract-card">
+          <p>
+            Zero-shot motion tracking across unseen humanoids typically relies on randomly generating thousands of synthetic robots on multi-GPU clusters. Much of this gap comes from arbitrary robot-file choices: physical units, floating-base placement, and joint-axis signs. Removing these choices by construction lets one 3.25M-parameter Transformer trained on 40 humans and 6 robots (under 6 hours on one RTX 4070) transfer zero-shot to new humanoids without fine-tuning.
+          </p>
+          <p>
+            Our policy, Kin-Π, combines four physics normalizations: automatic pelvis re-rooting, dimensionless Buckingham-Π scaling, exact joint-axis sign symmetry, and kinematic-tree attention with random joint locking. We validate zero-shot transfer in MuJoCo across 12 unseen humanoid robots (16.1–171.7 kg, 12–32 DoFs), 9 unseen humans, and the 6 training robots, while documenting tilted-hip AgiBot X1 as a known failure boundary.
+          </p>
+          <p>
+            Across the 12 unseen robots, the base policy achieves <strong>92.4%</strong> no-fall completion and <strong>78.1%</strong> strict pose tracking on our 24-clip suite, while completing 100% of clips on Unitree G1. Scaling training to 1,168 clean clips lifts 100-clip performance across the 12 unseen robots to <strong>95.0%</strong> no-fall and <strong>83.7%</strong> strict tracking, completing all 30 s walking trials. Two hours of noise-and-delay fine-tuning raises unseen-robot completion under 33.3 ms command delay with noise and pushes by <strong>+32.5 percentage points</strong>, at a modest clean-tracking cost.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 3: Method — The Four Normalizations of Kin-Pi
+         ==================================================================== -->
+    <section id="method" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Method</p>
+          <h2>Four Exact Physics Normalizations Inside a 3.25M Transformer</h2>
+          <p class="section-lead">
+            Instead of asking a policy to memorize metric units, arbitrary URDF axis conventions, or specific joint counts from thousands of synthetic bodies, Kin-Π canonicalizes every floating-base humanoid by construction before a single attention layer runs.
+          </p>
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-media-wrap">
+            <button
+              type="button"
+              class="figure-trigger"
+              data-lightbox-src="assets/figures/fig2_architecture.png"
+              data-lightbox-title="Figure 2: The Five-Stage Kin-Π Pipeline"
+              data-lightbox-alt="Five-stage Kin-Pi pipeline diagram showing LCA pelvis re-rooting, Buckingham-Pi scaling, Z2^N sign-invariant lift, kinematic-tree Transformer with parent-bypass locking, and 960 Hz variable-impedance control."
+              data-lightbox-caption="Any floating-base humanoid passes through (1) automatic least-common-ancestor pelvis re-rooting, (2) dimensionless Buckingham-Π (M, L, g) scaling, and (3) exact sign-invariant encoding (Z₂^N). A shared 4-layer, 3.25M-parameter Transformer (4) applies kinematic-tree attention biases over active joints before projecting 3D target vectors onto joint axes aᵢ for a 960 Hz variable-impedance controller (5)."
+              aria-label="Expand Figure 2: Five-stage Kin-Pi architecture diagram"
+            >
+              <picture>
+                <source srcset="assets/figures/fig2_architecture.webp" type="image/webp">
+                <img
+                  src="assets/figures/fig2_architecture.png"
+                  alt="Five-stage Kin-Pi pipeline diagram showing LCA pelvis re-rooting, Buckingham-Pi scaling, Z2^N sign-invariant lift, kinematic-tree Transformer with parent-bypass locking, and 960 Hz variable-impedance control."
+                  width="1692"
+                  height="508"
+                  loading="lazy"
+                >
+              </picture>
+            </button>
+          </div>
+          <div class="figure-footer">
+            <figcaption>
+              <strong>The five-stage Kin-Π pipeline.</strong> Per-topology MLP world models and auxiliary critics exist only during model-based training (under 6 h on one RTX 4070) and are discarded at deployment.
+            </figcaption>
+            <button
+              type="button"
+              class="btn btn--subtle"
+              data-lightbox-src="assets/figures/fig2_architecture.png"
+              data-lightbox-title="Figure 2: The Five-Stage Kin-Π Pipeline"
+              data-lightbox-alt="Five-stage Kin-Pi pipeline diagram."
+              data-lightbox-caption="Full-resolution architecture overview of Kin-Π."
+            >
+              Expand diagram
+            </button>
+          </div>
+        </figure>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-step pillar-step--blue">01 · Topology Root</span>
+            <h3>Automatic LCA Pelvis Re-Rooting</h3>
+            <p>
+              Models such as Booster T1 place the floating base at the upper torso, distorting root tracking and downstream masses. At load time, Kin-Π finds the least common ancestor (LCA) of the left and right feet, reverses torso-to-pelvis edges without editing XML files, and recomputes downstream masses and effective inertias.
+            </p>
+            <div class="pillar-formula">pelvis = LCA(foot_L, foot_R) → recompute m_sub, I_eff</div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-step pillar-step--teal">02 · Scale Invariance</span>
+            <h3>Buckingham-Π (M, L, g) Scaling</h3>
+            <p>
+              Measuring every robot in its own total mass M, pelvis height L, and gravity g places 16.1 kg Berkeley Humanoid and 171.7 kg Atlas at matched Froude numbers. Swing period T = √(L/g) and speed V = √(gL) normalize velocities, while log-compression normalizes inertias, stiffnesses, and torque limits.
+            </p>
+            <div class="pillar-formula">T = √(L/g), V = √(gL), I / ML², k_p / MgL, τ / MgL</div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-step pillar-step--amber">03 · Gauge Equivariance</span>
+            <h3>Exact Z₂^N Joint-Axis Sign Symmetry</h3>
+            <p>
+              Multiplying every signed angle, velocity, and midpoint by its pelvis-frame unit axis aᵢ makes inputs strictly invariant to arbitrary sign flips σᵢ ∈ {±1}. The action head predicts a 3D vector vᵢ and projects ⟨vᵢ, aᵢ⟩ back onto the hinge axis, giving exact 0.00 rad discrepancy with zero sign augmentation.
+            </p>
+            <div class="pillar-formula">(σᵢ qᵢ)(σᵢ aᵢ) = qᵢ aᵢ · a_pos = c·tanh(⟨vᵢ, aᵢ⟩ / c)</div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-step pillar-step--purple">04 · Variable DoFs</span>
+            <h3>Tree Attention &amp; Random Joint Locking</h3>
+            <p>
+              Each Transformer head adds learned biases indexed by skeleton hop distance (up to 12 hops) and six pelvis-rooted relations. During training, subsets of upper-body joints are randomly locked, removed from attention, and bypassed onto their nearest active parent so one network spans 10–52 active joints.
+            </p>
+            <div class="pillar-formula">6 tree relations · 10–52 active DoFs · 960 Hz impedance PD</div>
+          </article>
+        </div>
+
+        <div class="table-card">
+          <div class="table-card-head">
+            <h3 id="pi-table-caption">Dimensionless Buckingham-Π Input Normalization</h3>
+            <p class="table-card-note">M: total mass · L: standing pelvis height · g = 9.81 m/s² · T = √(L/g) · V = √(gL)</p>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="pi-table-caption" class="table-wrapper">
+            <table class="data-table data-table--stack">
+              <caption>Dimensionless Buckingham-Pi input normalization mapping physical SI quantities to unit-free policy inputs</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Physical Quantity</th>
+                  <th scope="col">SI Units</th>
+                  <th scope="col">Normalized Policy Input</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Joint &amp; CoM offsets (rᵢ, cᵢ)</th>
+                  <td data-label="SI Units">m</td>
+                  <td data-label="Normalized Policy Input"><code>rᵢ / L, cᵢ / L</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Linear &amp; angular velocity (v, q̇ᵢ)</th>
+                  <td data-label="SI Units">m/s, rad/s</td>
+                  <td data-label="Normalized Policy Input"><code>v / V, q̇ᵢ T</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Downstream mass (m_sub,i)</th>
+                  <td data-label="SI Units">kg</td>
+                  <td data-label="Normalized Policy Input"><code>log(m_sub,i / M)</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Effective inertia (I_eff,i)</th>
+                  <td data-label="SI Units">kg·m²</td>
+                  <td data-label="Normalized Policy Input"><code>log(I_eff,i / ML²)</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Rotor inertia (J_arm,i)</th>
+                  <td data-label="SI Units">kg·m²</td>
+                  <td data-label="Normalized Policy Input"><code>log(1 + 10³ J_arm,i / ML²)</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">PD stiffness (k_p0,i) &amp; torque limit (τ_max,i)</th>
+                  <td data-label="SI Units">N·m/rad, N·m</td>
+                  <td data-label="Normalized Policy Input"><code>log(k_p0,i / MgL), log(τ_max,i / MgL)</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 4: Experimental Validation, Ablations & Corpus Scaling
+         ==================================================================== -->
+    <section id="results" class="section section--tinted">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Experiments &amp; Controlled Ablations</p>
+          <h2>Every Normalization Prevents a Distinct Physical Failure Mode</h2>
+          <p class="section-lead">
+            Evaluated zero-shot across 12 unseen robots, 9 unseen humans, and the 6 training robots. Removing any single normalization breaks the exact physical regime it addresses.
+          </p>
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-media-wrap">
+            <button
+              type="button"
+              class="figure-trigger"
+              data-lightbox-src="assets/figures/fig3_ablations.png"
+              data-lightbox-title="Figure 3: Controlled Ablation Results Across Unseen Humanoids"
+              data-lightbox-alt="Bar chart and per-robot heatmap showing Kin-Pi outperforming all ablations across unseen humanoids, isolating failure modes for Buckingham-Pi, tree attention and joint locking, Z2^N sign symmetry, pelvis re-rooting, and human-only training."
+              data-lightbox-caption="(a) Removing any normalization degrades Kin-Π zero-shot completion on unseen robots from new manufacturers, while open-loop Zero-Action PD scores 0.0% on all 28 bodies (inset: Booster T1 re-rooting drops 83.3% → 66.7% when disabled). (b) Per-robot strict passes out of 24 isolate each failure mode in red boxes."
+              aria-label="Expand Figure 3: Controlled ablation results"
+            >
+              <picture>
+                <source srcset="assets/figures/fig3_ablations.webp" type="image/webp">
+                <img
+                  src="assets/figures/fig3_ablations.png"
+                  alt="Bar chart and per-robot heatmap showing Kin-Pi outperforming all ablations across unseen humanoids, isolating failure modes for Buckingham-Pi, tree attention and joint locking, Z2^N sign symmetry, pelvis re-rooting, and human-only training."
+                  width="1692"
+                  height="490"
+                  loading="lazy"
+                >
+              </picture>
+            </button>
+          </div>
+          <div class="figure-footer">
+            <figcaption>
+              <strong>Controlled ablations across unseen humanoids (24-clip suite).</strong> Removing Buckingham-Π hits mass extremes (16.1 kg Berkeley, 171.7 kg Atlas); removing tree biases and joint locking collapses 12-DoF Berkeley (15 → 2 strict passes); removing Z₂^N sign symmetry collapses reversed-axis SkeletonTorque and Atlas to 0 strict passes; disabling pelvis re-rooting drops Booster T1 from 83.3% to 66.7% no-fall.
+            </figcaption>
+            <button
+              type="button"
+              class="btn btn--subtle"
+              data-lightbox-src="assets/figures/fig3_ablations.png"
+              data-lightbox-title="Figure 3: Controlled Ablation Results Across Unseen Humanoids"
+              data-lightbox-alt="Controlled ablation results."
+              data-lightbox-caption="Full-resolution Figure 3 showing unseen-robot ablations and per-robot strict pass counts."
+            >
+              Expand figure
+            </button>
+          </div>
+        </figure>
+
+        <div class="table-card">
+          <div class="table-card-head">
+            <h3 id="master-table-caption">24-Clip Held-Out Benchmark (No-Fall % / Strict % / Mean Error cm)</h3>
+            <p class="table-card-note">All runs: 230 clips, 4.5k iterations, one RTX 4070. Best value per metric in bold.</p>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="master-table-caption" class="table-wrapper">
+            <table class="data-table data-table--stack">
+              <caption>Zero-shot generalization and controlled ablations across 12 unseen robots, 9 unseen humans, 6 seen training robots, and Unitree G1</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model / Ablation</th>
+                  <th scope="col" class="col-highlight">Robots unseen at training (12)</th>
+                  <th scope="col">Unseen humans (9)</th>
+                  <th scope="col">Robots seen at training (6)</th>
+                  <th scope="col">Unitree G1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-hero">
+                  <th scope="row">Kin-Π (Full Policy)</th>
+                  <td data-label="Robots unseen at training (12)" class="col-highlight"><span class="best">92.4</span> / <span class="best">78.1</span> / <span class="best">11.24</span></td>
+                  <td data-label="Unseen humans (9)"><span class="best">99.1</span> / <span class="best">92.6</span> / 8.02</td>
+                  <td data-label="Robots seen at training (6)">97.9 / 88.9 / 7.94</td>
+                  <td data-label="Unitree G1"><span class="best">100.0</span> / <span class="best">100.0</span> / 5.16</td>
+                </tr>
+                <tr class="row-divider">
+                  <th scope="row">Without Buckingham-Π (raw metric)</th>
+                  <td data-label="Robots unseen at training (12)" class="col-highlight">88.9 / 74.0 / 13.31</td>
+                  <td data-label="Unseen humans (9)"><span class="best">99.1</span> / 90.3 / 8.27</td>
+                  <td data-label="Robots seen at training (6)"><span class="best">99.3</span> / <span class="best">89.6</span> / 8.48</td>
+                  <td data-label="Unitree G1"><span class="best">100.0</span> / 95.8 / 5.43</td>
+                </tr>
+                <tr>
+                  <th scope="row">Without tree bias &amp; joint locking</th>
+                  <td data-label="Robots unseen at training (12)" class="col-highlight">85.4 / 70.1 / 14.68</td>
+                  <td data-label="Unseen humans (9)">98.6 / 91.7 / <span class="best">7.43</span></td>
+                  <td data-label="Robots seen at training (6)">97.9 / <span class="best">89.6</span> / <span class="best">7.41</span></td>
+                  <td data-label="Unitree G1"><span class="best">100.0</span> / 95.8 / 5.14</td>
+                </tr>
+                <tr>
+                  <th scope="row">Without Z₂^N sign symmetry</th>
+                  <td data-label="Robots unseen at training (12)" class="col-highlight">77.8 / 60.1 / 15.42</td>
+                  <td data-label="Unseen humans (9)"><span class="best">99.1</span> / 85.2 / 10.72</td>
+                  <td data-label="Robots seen at training (6)"><span class="best">99.3</span> / 84.0 / 8.46</td>
+                  <td data-label="Unitree G1"><span class="best">100.0</span> / 83.3 / 5.81</td>
+                </tr>
+                <tr class="row-divider">
+                  <th scope="row">Human-Only (0 robots)</th>
+                  <td data-label="Robots unseen at training (12)" class="col-highlight">58.7 / 44.4 / 22.46</td>
+                  <td data-label="Unseen humans (9)">98.6 / 89.4 / 7.97</td>
+                  <td data-label="Robots seen at training (6)">25.0 / 20.8 / 24.77</td>
+                  <td data-label="Unitree G1">95.8 / 83.3 / 9.23</td>
+                </tr>
+                <tr>
+                  <th scope="row">G1-Specialist (Unitree G1 only)</th>
+                  <td data-label="Robots unseen at training (12)" class="col-highlight">31.2 / 24.7 / 19.55</td>
+                  <td data-label="Unseen humans (9)">3.2 / 0.0 / 25.44</td>
+                  <td data-label="Robots seen at training (6)">19.4 / 17.4 / 27.66</td>
+                  <td data-label="Unitree G1">95.8 / 91.7 / <span class="best">4.98</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Zero-Action PD (open-loop)</th>
+                  <td data-label="Robots unseen at training (12)" class="col-highlight">0.0 / 0.0 / 21.37</td>
+                  <td data-label="Unseen humans (9)">0.0 / 0.0 / 24.13</td>
+                  <td data-label="Robots seen at training (6)">0.0 / 0.0 / 23.05</td>
+                  <td data-label="Unitree G1">0.0 / 0.0 / 20.03</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="highlights-grid">
+          <div class="stat-card">
+            <div class="stat-card-num">95.0% / 83.7%</div>
+            <div class="stat-card-title">100 Clips Across 12 Unseen Robots</div>
+            <p>Scaling training from 230 to 1,168 clean clips (10.8 h on one RTX 4070) lifts completion across all 12 unseen robots from 92.8% to 95.0% no-fall and from 78.6% to 83.7% strict tracking.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-num">93.9% / 81.1%</div>
+            <div class="stat-card-title">44 Agile Non-Walk Clips (12 Unseen)</div>
+            <p>Generalization holds on running, turns, squats, and stairs, reaching 93.9% no-fall and 81.1% strict pose tracking across all 12 unseen robots.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-num">100% (36 / 36)</div>
+            <div class="stat-card-title">30 s Continuous Walking</div>
+            <p>All 36 long-horizon 30 s walking trials finish without falling at 97.2% strict pose tracking and minimal horizontal drift.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-num">100% vs. 95.8%</div>
+            <div class="stat-card-title">Generalist Beats G1 Specialist</div>
+            <p>Multi-robot co-training achieves 100% no-fall and 100% strict tracking on Unitree G1 (4/4 stress clips), outperforming a G1-only specialist on completion.</p>
+          </div>
+        </div>
+
+        <figure class="figure-card figure-card--spaced">
+          <div class="figure-media-wrap">
+            <button
+              type="button"
+              class="figure-trigger"
+              data-lightbox-src="assets/figures/fig1_teaser.png"
+              data-lightbox-title="Figure 1: Complete Evaluation Gallery"
+              data-lightbox-alt="Gallery of evaluated humanoid robots plus a held-out human tracked in MuJoCo, including the tilted-hip AgiBot X1 failure boundary."
+              data-lightbox-caption="Full evaluation gallery from the paper showing all evaluated humanoids plus a held-out human tracked at 960 Hz (solid bodies track green target ghosts; red marks the tilted-hip AgiBot X1 failure boundary)."
+              aria-label="Expand Figure 1: Full evaluation cohort gallery"
+            >
+              <picture>
+                <source srcset="assets/figures/fig1_teaser.webp" type="image/webp">
+                <img
+                  src="assets/figures/fig1_teaser.png"
+                  alt="Gallery of evaluated humanoid robots plus a held-out human tracked in MuJoCo, including the tilted-hip AgiBot X1 failure boundary."
+                  width="1692"
+                  height="732"
+                  loading="lazy"
+                >
+              </picture>
+            </button>
+          </div>
+          <div class="figure-footer">
+            <figcaption>
+              <strong>Complete evaluation cohort.</strong> Alongside the 18 humanoids and held-out human shown above, the paper documents the tilted-hip failure boundary on AgiBot X1 (±45° canted hip-pitch axes below a rigid torso).
+            </figcaption>
+            <button
+              type="button"
+              class="btn btn--subtle"
+              data-lightbox-src="assets/figures/fig1_teaser.png"
+              data-lightbox-title="Figure 1: Complete Evaluation Gallery"
+              data-lightbox-alt="Full evaluation gallery."
+              data-lightbox-caption="All 19 evaluated humanoids plus a held-out human from the paper."
+            >
+              Expand gallery
+            </button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 5: Sim-to-Real Robustness
+         ==================================================================== -->
+    <section id="robustness" class="section">
+      <div class="container">
+        <div class="two-col">
+          <div>
+            <p class="section-eyebrow">Sim-to-Real Stress Testing</p>
+            <h2>Resilience Under Noise, 33.3 ms Lag, and Push Disturbances</h2>
+            <p class="section-lead">
+              Before hardware deployment, we stress-test five unseen robots alongside four reference bodies under sensor noise up to 3×, 960 Hz command delays up to 33.3 ms, brief horizontal pushes up to 1.0 m/s, and combined stress.
+            </p>
+            <ul class="bullet-list">
+              <li><strong>Lag is the main bottleneck:</strong> Unseen-robot completion holds up well under noise and moderate pushes, but drops from 91.7% clean to 49.2% at 33.3 ms command delay and 39.2% under combined stress.</li>
+              <li><strong>+32.5 pp gain in 2 hours:</strong> Fine-tuning with randomized sensor noise and action lag raises combined-stress completion on the five unseen robots from 39.2% to <strong>71.7%</strong> (and to <strong>83.8%</strong> overall), while keeping 100% completion on 30 s walking and 95.4% no-fall across all 12 unseen robots on 100 clips.</li>
+              <li><strong>Honest trade-offs:</strong> Clean 100-clip mean error across the 12 unseen robots rises modestly from 11.0 to 12.6 cm, and lightweight 16.1 kg Berkeley Humanoid remains challenging (29.2%) under combined 33.3 ms lag, motivating delay conditioning and action history in future work.</li>
+            </ul>
+          </div>
+
+          <figure class="figure-card">
+            <div class="figure-media-wrap">
+              <button
+                type="button"
+                class="figure-trigger"
+                data-lightbox-src="assets/figures/fig4_robustness.png"
+                data-lightbox-title="Figure 4: Robustness to Sensor Noise, 960 Hz Command Delay, and Pushes"
+                data-lightbox-alt="Line and bar charts comparing Scaled Kin-Pi versus 2-hour Sim2Real-FT across sensor noise, command delay up to 33.3 ms, pushes up to 1.0 m/s, and combined stress."
+                data-lightbox-caption="No-fall completion on five unseen-brand robots (U5) and all nine tested bodies (All-9) across sensor noise (0–3×), 960 Hz command delay (0–33.3 ms), horizontal pushes (0–1.0 m/s), and combined stress."
+                aria-label="Expand Figure 4: Sim-to-real robustness curves"
+              >
+                <picture>
+                  <source srcset="assets/figures/fig4_robustness.webp" type="image/webp">
+                  <img
+                    src="assets/figures/fig4_robustness.png"
+                    alt="Line and bar charts comparing Scaled Kin-Pi versus 2-hour Sim2Real-FT across sensor noise, command delay up to 33.3 ms, pushes up to 1.0 m/s, and combined stress."
+                    width="836"
+                    height="332"
+                    loading="lazy"
+                  >
+                </picture>
+              </button>
+            </div>
+            <div class="figure-footer">
+              <figcaption>
+                <strong>Scaled vs. 2 h Sim2Real-FT.</strong> Randomizing noise and delay yields +19.2 pp at 20 ms delay and +32.5 pp under combined 33.3 ms stress on unseen-brand robots.
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 6: Citation / BibTeX
+         ==================================================================== -->
+    <section id="citation" class="section section--tinted">
+      <div class="container--prose">
+        <div class="section-header">
+          <p class="section-eyebrow">Citation</p>
+          <h2 id="bibtex-heading">BibTeX</h2>
+          <p class="section-lead">
+            If you find Kin-Π useful in your research, please cite the preprint:
+          </p>
+        </div>
+
+        <figure class="bibtex-card">
+          <div class="bibtex-bar">
+            <span class="bibtex-label">kin_pi_2026.bib</span>
+            <div class="bibtex-actions">
+              <span id="copy-status" class="copy-status" aria-live="polite"></span>
+              <button type="button" id="copy-bibtex-btn" class="btn btn--dark-glass btn--mini">Copy BibTeX</button>
+            </div>
+          </div>
+          <pre role="region" aria-labelledby="bibtex-heading" tabindex="0"><code id="bibtex-code">@misc{adjel2026kinpi,
+  title   = {Kin-$\Pi$: Physics-Normalized Policies for Zero-Shot Humanoid Control},
+  author  = {Mohamed Adjel},
+  year    = {2026},
+  note    = {NaturalPad, preprint (coming soon)}
+}</code></pre>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-block">
+        <a href="https://www.naturalpad.fr/" class="footer-logo-link" target="_blank" rel="noopener noreferrer" aria-label="NaturalPad">
+          <picture>
+            <source srcset="assets/naturalpad-logo.webp" type="image/webp">
+            <img src="assets/naturalpad-logo.png" alt="NaturalPad" class="footer-logo" width="60" height="58" loading="lazy">
+          </picture>
+        </a>
+        <div class="footer-credit">
+          <div><strong>Kin-Π</strong> · Mohamed Adjel · NaturalPad (<a href="mailto:mohamed.adjel@naturalpad.fr">mohamed.adjel@naturalpad.fr</a>)</div>
+          <div class="footer-license">Dance choreography animations: Motion Data by <a href="https://bones.studio/" target="_blank" rel="noopener noreferrer">Bones Studio</a>.</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Naturalpad-studio/kin-pi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="footer-soon">Paper (Coming soon)</span>
+        <a href="#motions">Validation</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Modal Lightbox Dialog (closedby="any" + Safari fallback in app.js) -->
+  <dialog id="figure-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <h1 id="lightbox-title">Figure</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn--subtle" autofocus>Close</button>
+      </form>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="" hidden>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </dialog>
+</body>
+</html>
