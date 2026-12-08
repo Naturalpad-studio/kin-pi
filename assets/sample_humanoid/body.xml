@@ -1,0 +1,363 @@
+<mujoco model="anatomic_soma">
+  <compiler angle="radian"/>
+
+  <option timestep="0.00104167" integrator="implicitfast"/>
+
+  <size njmax="700" nconmax="700"/>
+
+  <worldbody>
+    <geom name="floor" size="0 0 0.05" type="plane" rgba="0.55 0.57 0.6 1"/>
+    <body name="Hips">
+      <inertial pos="-0.00559952 0.00033912 -0.0130184" quat="0.713693 0.0592449 0.0546195 0.695808" mass="6.3133" diaginertia="0.0267323 0.0521937 0.0644472"/>
+      <joint name="Hips" type="free"/>
+      <geom name="Hips" size="0.08 0.02" pos="0.03 0 0" quat="0 0 0.707107 0.707107" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+      <body name="Spine1_x_link" pos="-0.00670499 0.000460187 0.0416375">
+        <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+        <joint name="Spine1_z" range="-0.436332 0.436332" actuatorfrcrange="-300 300" armature="0.0204006" limited="true"/>
+        <body name="Spine1_y_link">
+          <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+          <joint name="Spine1_y" range="-0.490874 0.490874" actuatorfrcrange="-300 300" armature="0.0204006" axis="-1 0 0" limited="true"/>
+          <body name="Spine1">
+            <inertial pos="0.0238 -0.000361075 0.0302833" quat="0.71292 0.042819 0.0417229 0.698692" mass="2.4859" diaginertia="0.00645604 0.0149758 0.0194308"/>
+            <joint name="Spine1_x" range="-0.523599 1.14537" actuatorfrcrange="-300 300" armature="0.0204006" axis="0 1 0" limited="true"/>
+            <geom name="Spine1" size="0.06 0.015" pos="0.03 0 0.05" quat="0 0 0.707107 0.707107" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+            <body name="Spine2_x_link" pos="-0.00145637 -5.82077e-11 0.0665394">
+              <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+              <joint name="Spine2_z" range="-0.490874 0.490874" actuatorfrcrange="-200 200" armature="0.0204006" limited="true"/>
+              <body name="Spine2_y_link">
+                <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                <joint name="Spine2_y" range="-0.327249 0.327249" actuatorfrcrange="-200 200" armature="0.0204006" axis="-1 0 0" limited="true"/>
+                <body name="Spine2">
+                  <inertial pos="0.00956364 0.000501305 0.0337412" quat="0.716818 0.0229756 0.0240718 0.696466" mass="3.50796" diaginertia="0.0113009 0.0198429 0.0273352"/>
+                  <joint name="Spine2_x" range="-0.20944 0.490874" actuatorfrcrange="-200 200" armature="0.0204006" axis="0 1 0" limited="true"/>
+                  <geom name="Spine2" size="0.07 0.0175" pos="0.04 0 0.06" quat="0 0 0.707107 0.707107" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                  <body name="Chest_x_link" pos="-0.0064856 2.03727e-10 0.0717666">
+                    <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                    <joint name="Chest_z" range="-0.818123 0.818123" actuatorfrcrange="-150 150" armature="0.0204006" limited="true"/>
+                    <body name="Chest_y_link">
+                      <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                      <joint name="Chest_y" range="-0.436332 0.436332" actuatorfrcrange="-150 150" armature="0.0204006" axis="-1 0 0" limited="true"/>
+                      <body name="Chest">
+                        <inertial pos="-4.14214e-05 0.00063471 0.107696" quat="-0.483602 -0.123896 0.862154 0.0864306" mass="10.5375" diaginertia="0.0860412 0.08929 0.11399"/>
+                        <joint name="Chest_x" range="-0.436332 0.785398" actuatorfrcrange="-150 150" armature="0.0204006" axis="0 1 0" limited="true"/>
+                        <geom name="Chest" size="0.11 0.0275" pos="0.04 0 0.12" quat="0 0 0.707107 0.707107" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                        <body name="Neck1_x_link" pos="-0.00529622 -4.51252e-05 0.266669">
+                          <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                          <joint name="Neck1_z" range="-1.14537 1.14537" actuatorfrcrange="-75 75" armature="0.00596361" limited="true"/>
+                          <body name="Neck1_y_link">
+                            <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                            <joint name="Neck1_y" range="-0.981748 0.981748" actuatorfrcrange="-75 75" armature="0.00313568" axis="-1 0 0" limited="true"/>
+                            <body name="Neck1">
+                              <inertial pos="0.0166879 -0.000521444 0.0309408" quat="-0.316357 0.66273 0.593685 -0.329007" mass="0.798615" diaginertia="0.00112043 0.00128756 0.00190941"/>
+                              <joint name="Neck1_x" range="-1.0472 1.14537" actuatorfrcrange="-75 75" armature="0.0033773" axis="0 1 0" limited="true"/>
+                              <geom name="Neck1" size="0.029 0.035" pos="0.03 0 0.035" quat="0 0.707107 0.707107 0" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                              <body name="Neck2" pos="0.0206809 -5.52973e-10 0.0671778">
+                                <inertial pos="0.0152363 -0.00112935 0.00406689" quat="0.0128894 0.95024 -0.0411806 -0.308515" mass="0.130837" diaginertia="0.000156212 0.000161062 0.000305517"/>
+                                <joint name="Neck2_yaw" range="-0.523599 0.523599" actuatorfrcrange="-25 25" armature="0.00366807" axis="0.303139 0 0.952946" limited="true"/>
+                                <geom name="Neck2" size="0.04 0.0254951" pos="0.005 0 0.025" quat="-0.0696766 0.703666 0.703666 -0.0696766" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                                <body name="Head_x_link" pos="0.0174569 -4.65661e-10 0.0567051">
+                                  <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                                  <joint name="Head_z" range="-1.309 1.309" actuatorfrcrange="-25 25" armature="0.00450211" limited="true"/>
+                                  <body name="Head_y_link">
+                                    <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                                    <joint name="Head_y" range="-0.855211 0.855211" actuatorfrcrange="-25 25" armature="0.00361858" axis="-1 0 0" limited="true"/>
+                                    <body name="Head">
+                                      <inertial pos="0.0111774 3.60668e-06 0.0560766" quat="0.599318 0.60375 0.369949 -0.37342" mass="4.42381" diaginertia="0.0148398 0.0209248 0.0245186"/>
+                                      <joint name="Head_x" range="-1.09956 0.506145" actuatorfrcrange="-25 25" armature="0.00404126" axis="0 1 0" limited="true"/>
+                                      <geom name="Head" size="0.075 0.075 0.105" pos="-0.02 0 0.07" quat="0.707107 0 0 0.707107" type="box" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                        <body name="RightShoulder_x_link" pos="0.0511746 -0.01937 0.229097">
+                          <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                          <joint name="RightShoulder_x" range="-0.700595 0.700595" actuatorfrcrange="-200 200" armature="0.0135475" axis="0 1 0" limited="true"/>
+                          <body name="RightShoulder_y_link">
+                            <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                            <joint name="RightShoulder_y" range="-0.80553 0.64674" actuatorfrcrange="-200 200" armature="0.00436973" axis="-1 0 0" limited="true"/>
+                            <body name="RightShoulder">
+                              <inertial pos="-0.0490214 -0.101587 -0.0294148" quat="0.664023 -0.649446 0.0855888 0.360511" mass="2.75989" diaginertia="0.0081393 0.0112647 0.0131249"/>
+                              <joint name="RightShoulder_z" range="-0.755727 0.755727" actuatorfrcrange="-200 200" armature="0.00441702" limited="true"/>
+                              <geom name="RightShoulder" size="0.033 0.0325" pos="-0.03 -0.0775 0" quat="0.5 -0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                              <body name="RightArm_x_link" pos="-0.0619726 -0.168042 1.78814e-07">
+                                <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                                <joint name="RightArm_x" range="-2.83166 2.82748" actuatorfrcrange="-150 150" armature="0.00864558" axis="0 1 0" limited="true"/>
+                                <body name="RightArm_y_link">
+                                  <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                                  <joint name="RightArm_z" range="-1.91986 2.79253" actuatorfrcrange="-150 150" armature="0.00360471" limited="true"/>
+                                  <body name="RightArm">
+                                    <inertial pos="0.000539347 -0.108981 -0.00437691" quat="-0.501426 -0.480552 0.536447 0.479444" mass="2.51818" diaginertia="0.0044739 0.0172093 0.0178239"/>
+                                    <joint name="RightArm_y" range="-2.35607 2.07799" actuatorfrcrange="-150 150" armature="0.00360884" axis="-1 0 0" limited="true"/>
+                                    <geom name="RightArm" size="0.0478616 0.094997" pos="0 -0.13571 4.47034e-08" quat="0.707107 -0.707107 0 0" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                                    <body name="RightForeArm" pos="0 -0.27142 8.9407e-08">
+                                      <inertial pos="-0.00578566 -0.109481 9.67265e-06" quat="0.714761 0.0799089 -0.0879757 -0.689196" mass="0.934974" diaginertia="0.000654346 0.00447267 0.00453042"/>
+                                      <joint name="RightForeArm_z" range="0 2.7925" actuatorfrcrange="-100 100" armature="0.00372538" limited="true"/>
+                                      <geom name="RightForeArm" size="0.0257182 0.0919664" pos="-4.47034e-08 -0.131381 0" quat="0.707107 -0.707107 2.406e-07 0" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                                      <body name="RightHand_x_link" pos="-8.9407e-08 -0.262761 0">
+                                        <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                                        <joint name="RightHand_y" range="-1.5708 1.5708" actuatorfrcrange="-75 75" armature="0.0111644" axis="-1 0 0" limited="true"/>
+                                        <body name="RightHand_y_link">
+                                          <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                                          <joint name="RightHand_x" range="-1.5708 1.5708" actuatorfrcrange="-75 75" armature="0.0028965" axis="0 1 0" limited="true"/>
+                                          <body name="RightHand">
+                                            <inertial pos="0.00646392 -0.0772183 -0.0109518" quat="0.720019 0.0328336 0.0653669 0.690088" mass="0.533542" diaginertia="0.000420876 0.00117057 0.00143423"/>
+                                            <joint name="RightHand_z" range="-0.523599 0.523599" actuatorfrcrange="-75 75" armature="0.0115418" limited="true"/>
+                                            <geom name="RightHand" size="0.05 0.0164697" pos="0.0055 -0.035 -0.004" quat="-0.557421 0.558247 -0.2587 -0.557421" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                                          </body>
+                                        </body>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                        <body name="LeftShoulder_x_link" pos="0.0511746 0.017865 0.229097">
+                          <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                          <joint name="LeftShoulder_x" range="-0.700595 0.700595" actuatorfrcrange="-200 200" armature="0.0137201" axis="0 -1 0" limited="true"/>
+                          <body name="LeftShoulder_y_link">
+                            <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                            <joint name="LeftShoulder_y" range="-0.64674 0.80553" actuatorfrcrange="-200 200" armature="0.00439063" axis="-1 0 0" limited="true"/>
+                            <body name="LeftShoulder">
+                              <inertial pos="-0.0490214 0.101587 -0.0294148" quat="0.664023 0.649446 0.0855888 -0.360511" mass="2.75989" diaginertia="0.0081393 0.0112647 0.0131249"/>
+                              <joint name="LeftShoulder_z" range="-0.755727 0.755727" actuatorfrcrange="-200 200" armature="0.00443878" limited="true"/>
+                              <geom name="LeftShoulder" size="0.033 0.0325" pos="-0.03 0.0775 0" quat="0.5 0.5 -0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                              <body name="LeftArm_x_link" pos="-0.0619726 0.168042 1.78814e-07">
+                                <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                                <joint name="LeftArm_x" range="-2.83166 2.82748" actuatorfrcrange="-150 150" armature="0.00864558" axis="0 -1 0" limited="true"/>
+                                <body name="LeftArm_y_link">
+                                  <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                                  <joint name="LeftArm_z" range="-2.79253 1.91986" actuatorfrcrange="-150 150" armature="0.00360746" limited="true"/>
+                                  <body name="LeftArm">
+                                    <inertial pos="0.000539347 0.108981 -0.00437691" quat="0.480552 0.501426 0.479444 0.536447" mass="2.51818" diaginertia="0.0044739 0.0172093 0.0178239"/>
+                                    <joint name="LeftArm_y" range="-2.07799 2.35607" actuatorfrcrange="-150 150" armature="0.0036116" axis="-1 0 0" limited="true"/>
+                                    <geom name="LeftArm" size="0.0478616 0.094997" pos="0 0.13571 4.47034e-08" quat="0.707107 0.707107 0 0" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                                    <body name="LeftForeArm" pos="0 0.27142 8.9407e-08">
+                                      <inertial pos="-0.00578566 0.109481 9.67265e-06" quat="0.0799089 0.714761 0.689196 0.0879757" mass="0.934974" diaginertia="0.000654346 0.00447267 0.00453042"/>
+                                      <joint name="LeftForeArm_z" range="-2.7925 0" actuatorfrcrange="-100 100" armature="0.00373285" limited="true"/>
+                                      <geom name="LeftForeArm" size="0.0257182 0.0919664" pos="-4.47034e-08 0.131381 0" quat="0.707107 0.707107 2.406e-07 0" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                                      <body name="LeftHand_x_link" pos="-8.9407e-08 0.262761 0">
+                                        <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                                        <joint name="LeftHand_y" range="-1.5708 1.5708" actuatorfrcrange="-75 75" armature="0.0111644" axis="-1 0 0" limited="true"/>
+                                        <body name="LeftHand_y_link">
+                                          <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                                          <joint name="LeftHand_x" range="-1.5708 1.5708" actuatorfrcrange="-75 75" armature="0.0028965" axis="0 1 0" limited="true"/>
+                                          <body name="LeftHand">
+                                            <inertial pos="0.00646392 0.0772183 -0.0109518" quat="0.0328336 0.720019 -0.690088 -0.0653669" mass="0.533542" diaginertia="0.000420876 0.00117057 0.00143423"/>
+                                            <joint name="LeftHand_z" range="-0.523599 0.523599" actuatorfrcrange="-75 75" armature="0.0115418" limited="true"/>
+                                            <geom name="LeftHand" size="0.05 0.0164697" pos="0.0055 0.035 -0.004" quat="-0.557421 -0.2587 0.558247 -0.557421" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                                          </body>
+                                        </body>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RightLeg_x_link" pos="0.0159628 -0.106434 -0.0740148">
+        <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+        <joint name="RightLeg_x" range="-2.44965 2.4252" actuatorfrcrange="-300 300" armature="0.0204006" axis="0 1 0" limited="true"/>
+        <body name="RightLeg_y_link">
+          <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+          <joint name="RightLeg_y" range="-1.33725 1.5708" actuatorfrcrange="-300 300" armature="0.0503163" axis="-1 0 0" limited="true"/>
+          <body name="RightLeg">
+            <inertial pos="-0.0101664 0.0169964 -0.174852" quat="-0.61457 -0.312433 0.628684 -0.359787" mass="8.3434" diaginertia="0.0308725 0.11611 0.119456"/>
+            <joint name="RightLeg_z" range="-1.22173 1.22173" actuatorfrcrange="-300 300" armature="0.0204006" limited="true"/>
+            <geom name="RightLeg" size="0.0780761 0.153346" pos="5.58794e-09 -7.45059e-09 -0.219066" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+            <body name="RightShin" pos="1.11759e-08 -1.49012e-08 -0.438131">
+              <inertial pos="-0.0221727 -0.00562626 -0.175786" quat="0.509024 0.515609 0.468609 -0.505418" mass="3.63709" diaginertia="0.00553318 0.0490586 0.0496347"/>
+              <joint name="RightShin_x" range="0 2.79253" actuatorfrcrange="-200 200" armature="0.0503163" axis="0 1 0" limited="true"/>
+              <geom name="RightShin" size="0.0453635 0.155543" pos="-1.11759e-08 1.49012e-08 -0.222203" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+              <body name="RightFoot_x_link" pos="-2.23517e-08 2.98023e-08 -0.444407">
+                <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                <joint name="RightFoot_x" range="-1.13446 1.13446" actuatorfrcrange="-100 100" armature="0.0144713" axis="0 1 0" limited="true"/>
+                <body name="RightFoot_y_link">
+                  <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                  <joint name="RightFoot_y" range="-0.785398 0.785398" actuatorfrcrange="-100 100" armature="0.0144713" axis="-1 0 0" limited="true"/>
+                  <body name="RightFoot">
+                    <inertial pos="0.0312264 -0.00653443 -0.0340282" quat="0.92448 0.372122 0.0405942 -0.0722094" mass="0.905238" diaginertia="0.000839266 0.00238135 0.00251354"/>
+                    <joint name="RightFoot_z" range="-0.436332 0.436332" actuatorfrcrange="-100 100" armature="0.0144713" limited="true"/>
+                    <geom name="RightFoot_0" size="0.0272478 0.0637568" pos="0.0263635 -0.0344209 -0.0482865" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                    <geom name="RightFoot_1" size="0.0272478 0.0637568" pos="0.0263635 -0.0245071 -0.0512167" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                    <geom name="RightFoot_2" size="0.0272478 0.0637568" pos="0.0263635 -0.0145932 -0.0521935" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                    <geom name="RightFoot_3" size="0.0272478 0.0637568" pos="0.0263635 -0.0046794 -0.0512167" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                    <geom name="RightFoot_4" size="0.0272478 0.0637568" pos="0.0263635 0.00523443 -0.0482865" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                    <body name="RightToeBase" pos="0.133921 1.49012e-08 -0.0512076">
+                      <inertial pos="0.0189252 -0.0072341 -0.0115111" quat="-0.485072 -0.0299768 -0.0290454 0.873478" mass="0.303304" diaginertia="0.000210271 0.000291098 0.000426307"/>
+                      <joint name="RightToeBase_x" range="-1.0472 1.0472" actuatorfrcrange="-75 75" armature="0.00723563" axis="0 1 0" limited="true"/>
+                      <geom name="RightToeBase_0" size="0.0193106 0.0252523" pos="0.0316714 -0.0418845 -0.00592302" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                      <geom name="RightToeBase_1" size="0.0193106 0.0252523" pos="0.0316714 -0.0274016 -0.00817302" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                      <geom name="RightToeBase_2" size="0.0193106 0.0252523" pos="0.0316714 -0.0129186 -0.00892301" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                      <geom name="RightToeBase_3" size="0.0193106 0.0252523" pos="0.0316714 0.00156442 -0.00817302" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                      <geom name="RightToeBase_4" size="0.0193106 0.0252523" pos="0.0316714 0.0160474 -0.00592302" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="LeftLeg_x_link" pos="0.0159628 0.105849 -0.0740148">
+        <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+        <joint name="LeftLeg_x" range="-2.44965 2.4252" actuatorfrcrange="-300 300" armature="0.0204006" axis="0 -1 0" limited="true"/>
+        <body name="LeftLeg_y_link">
+          <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+          <joint name="LeftLeg_y" range="-1.5708 1.33725" actuatorfrcrange="-300 300" armature="0.0503163" axis="-1 0 0" limited="true"/>
+          <body name="LeftLeg">
+            <inertial pos="-0.0101664 -0.0169964 -0.174852" quat="-0.61457 0.312433 0.628684 0.359787" mass="8.3434" diaginertia="0.0308725 0.11611 0.119456"/>
+            <joint name="LeftLeg_z" range="-1.22173 1.22173" actuatorfrcrange="-300 300" armature="0.0204006" limited="true"/>
+            <geom name="LeftLeg" size="0.0780761 0.153346" pos="5.58794e-09 7.45059e-09 -0.219066" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+            <body name="LeftShin" pos="1.11759e-08 1.49012e-08 -0.438131">
+              <inertial pos="-0.0221727 0.00562626 -0.175786" quat="0.515609 0.509024 0.505418 -0.468609" mass="3.63709" diaginertia="0.00553318 0.0490586 0.0496347"/>
+              <joint name="LeftShin_x" range="-2.79253 0" actuatorfrcrange="-200 200" armature="0.0503163" axis="0 -1 0" limited="true"/>
+              <geom name="LeftShin" size="0.0453635 0.155543" pos="-1.11759e-08 -1.49012e-08 -0.222203" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+              <body name="LeftFoot_x_link" pos="-2.23517e-08 -2.98023e-08 -0.444407">
+                <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                <joint name="LeftFoot_x" range="-1.13446 1.13446" actuatorfrcrange="-100 100" armature="0.0144713" axis="0 1 0" limited="true"/>
+                <body name="LeftFoot_y_link">
+                  <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                  <joint name="LeftFoot_y" range="-0.785398 0.785398" actuatorfrcrange="-100 100" armature="0.0144713" axis="-1 0 0" limited="true"/>
+                  <body name="LeftFoot">
+                    <inertial pos="0.0312264 0.00653443 -0.0340282" quat="0.92448 -0.372122 0.0405942 0.0722094" mass="0.905238" diaginertia="0.000839266 0.00238135 0.00251354"/>
+                    <joint name="LeftFoot_z" range="-0.436332 0.436332" actuatorfrcrange="-100 100" armature="0.0144713" limited="true"/>
+                    <geom name="LeftFoot_0" size="0.0272478 0.0637568" pos="0.0263635 -0.00523443 -0.0482865" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                    <geom name="LeftFoot_1" size="0.0272478 0.0637568" pos="0.0263635 0.0046794 -0.0512167" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                    <geom name="LeftFoot_2" size="0.0272478 0.0637568" pos="0.0263635 0.0145932 -0.0521935" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                    <geom name="LeftFoot_3" size="0.0272478 0.0637568" pos="0.0263635 0.0245071 -0.0512167" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                    <geom name="LeftFoot_4" size="0.0272478 0.0637568" pos="0.0263635 0.0344209 -0.0482865" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                    <body name="LeftToeBase" pos="0.133921 -1.49012e-08 -0.0512076">
+                      <inertial pos="0.0189252 0.0072341 -0.0115111" quat="0.873478 -0.0290454 -0.0299768 -0.485072" mass="0.303304" diaginertia="0.000210271 0.000291098 0.000426307"/>
+                      <joint name="LeftToeBase_x" range="-1.0472 1.0472" actuatorfrcrange="-75 75" armature="0.00723563" axis="0 -1 0" limited="true"/>
+                      <geom name="LeftToeBase_0" size="0.0193106 0.0252523" pos="0.0316714 -0.0160474 -0.00592302" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                      <geom name="LeftToeBase_1" size="0.0193106 0.0252523" pos="0.0316714 -0.00156442 -0.00817302" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                      <geom name="LeftToeBase_2" size="0.0193106 0.0252523" pos="0.0316714 0.0129186 -0.00892301" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                      <geom name="LeftToeBase_3" size="0.0193106 0.0252523" pos="0.0316714 0.0274016 -0.00817302" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                      <geom name="LeftToeBase_4" size="0.0193106 0.0252523" pos="0.0316714 0.0418845 -0.00592302" quat="0.5 0.5 0.5 0.5" type="capsule" friction="0.8" rgba="0.38 0.58 0.78 1"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="Hips" body2="Spine2"/>
+    <exclude body1="Spine1" body2="Chest"/>
+    <exclude body1="Spine2" body2="Neck1"/>
+    <exclude body1="Chest" body2="Neck2"/>
+    <exclude body1="Neck1" body2="Head"/>
+    <exclude body1="Spine1" body2="Neck1"/>
+    <exclude body1="Spine2" body2="Neck2"/>
+    <exclude body1="Chest" body2="Head"/>
+    <exclude body1="Chest" body2="RightArm"/>
+    <exclude body1="Chest" body2="LeftArm"/>
+    <exclude body1="Spine2" body2="RightArm"/>
+    <exclude body1="Spine2" body2="LeftArm"/>
+    <exclude body1="Hips" body2="Spine1"/>
+    <exclude body1="Hips" body2="RightLeg"/>
+    <exclude body1="Hips" body2="LeftLeg"/>
+    <exclude body1="Spine1" body2="Spine2"/>
+    <exclude body1="Spine2" body2="Chest"/>
+    <exclude body1="Chest" body2="Neck1"/>
+    <exclude body1="Chest" body2="RightShoulder"/>
+    <exclude body1="Chest" body2="LeftShoulder"/>
+    <exclude body1="Neck1" body2="Neck2"/>
+    <exclude body1="Neck2" body2="Head"/>
+    <exclude body1="RightShoulder" body2="RightArm"/>
+    <exclude body1="RightArm" body2="RightForeArm"/>
+    <exclude body1="RightForeArm" body2="RightHand"/>
+    <exclude body1="LeftShoulder" body2="LeftArm"/>
+    <exclude body1="LeftArm" body2="LeftForeArm"/>
+    <exclude body1="LeftForeArm" body2="LeftHand"/>
+    <exclude body1="RightLeg" body2="RightShin"/>
+    <exclude body1="RightShin" body2="RightFoot"/>
+    <exclude body1="RightFoot" body2="RightToeBase"/>
+    <exclude body1="LeftLeg" body2="LeftShin"/>
+    <exclude body1="LeftShin" body2="LeftFoot"/>
+    <exclude body1="LeftFoot" body2="LeftToeBase"/>
+    <exclude body1="Neck1" body2="LeftShoulder"/>
+    <exclude body1="Neck1" body2="RightShoulder"/>
+    <exclude body1="Neck2" body2="LeftShoulder"/>
+    <exclude body1="Neck2" body2="RightShoulder"/>
+  </contact>
+
+  <actuator>
+    <general name="Spine1_z" joint="Spine1_z" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="80.5385" biasprm="0 -80.5385 -5.12724"/>
+    <general name="Spine1_y" joint="Spine1_y" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="80.5385" biasprm="0 -80.5385 -5.12724"/>
+    <general name="Spine1_x" joint="Spine1_x" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="80.5385" biasprm="0 -80.5385 -5.12724"/>
+    <general name="Spine2_z" joint="Spine2_z" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="80.5385" biasprm="0 -80.5385 -5.12724"/>
+    <general name="Spine2_y" joint="Spine2_y" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="80.5385" biasprm="0 -80.5385 -5.12724"/>
+    <general name="Spine2_x" joint="Spine2_x" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="80.5385" biasprm="0 -80.5385 -5.12724"/>
+    <general name="Chest_z" joint="Chest_z" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="80.5385" biasprm="0 -80.5385 -5.12724"/>
+    <general name="Chest_y" joint="Chest_y" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="80.5385" biasprm="0 -80.5385 -5.12724"/>
+    <general name="Chest_x" joint="Chest_x" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="80.5385" biasprm="0 -80.5385 -5.12724"/>
+    <general name="Neck1_z" joint="Neck1_z" ctrllimited="false" forcelimited="true" forcerange="-47.6796 47.6796" biastype="affine" gainprm="23.5434" biasprm="0 -23.5434 -1.49882"/>
+    <general name="Neck1_y" joint="Neck1_y" ctrllimited="false" forcelimited="true" forcerange="-47.6796 47.6796" biastype="affine" gainprm="12.3792" biasprm="0 -12.3792 -2.0278"/>
+    <general name="Neck1_x" joint="Neck1_x" ctrllimited="false" forcelimited="true" forcerange="-47.6796 47.6796" biastype="affine" gainprm="13.3331" biasprm="0 -13.3331 -2.19911"/>
+    <general name="Neck2_yaw" joint="Neck2_yaw" ctrllimited="false" forcelimited="true" forcerange="-47.6796 47.6796" biastype="affine" gainprm="14.481" biasprm="0 -14.481 -0.921887"/>
+    <general name="Head_z" joint="Head_z" ctrllimited="false" forcelimited="true" forcerange="-47.6796 47.6796" biastype="affine" gainprm="17.7736" biasprm="0 -17.7736 -1.1315"/>
+    <general name="Head_y" joint="Head_y" ctrllimited="false" forcelimited="true" forcerange="-47.6796 47.6796" biastype="affine" gainprm="14.2856" biasprm="0 -14.2856 -1.02109"/>
+    <general name="Head_x" joint="Head_x" ctrllimited="false" forcelimited="true" forcerange="-47.6796 47.6796" biastype="affine" gainprm="15.9542" biasprm="0 -15.9542 -1.15989"/>
+    <general name="RightShoulder_x" joint="RightShoulder_x" ctrllimited="false" forcelimited="true" forcerange="-76.2873 76.2873" biastype="affine" gainprm="53.4832" biasprm="0 -53.4832 -3.40485"/>
+    <general name="RightShoulder_y" joint="RightShoulder_y" ctrllimited="false" forcelimited="true" forcerange="-76.2873 76.2873" biastype="affine" gainprm="17.251" biasprm="0 -17.251 -1.09823"/>
+    <general name="RightShoulder_z" joint="RightShoulder_z" ctrllimited="false" forcelimited="true" forcerange="-76.2873 76.2873" biastype="affine" gainprm="17.4377" biasprm="0 -17.4377 -1.11012"/>
+    <general name="RightArm_x" joint="RightArm_x" ctrllimited="false" forcelimited="true" forcerange="-85.8232 85.8232" biastype="affine" gainprm="34.1314" biasprm="0 -34.1314 -2.17287"/>
+    <general name="RightArm_z" joint="RightArm_z" ctrllimited="false" forcelimited="true" forcerange="-85.8232 85.8232" biastype="affine" gainprm="14.2308" biasprm="0 -14.2308 -0.905962"/>
+    <general name="RightArm_y" joint="RightArm_y" ctrllimited="false" forcelimited="true" forcerange="-85.8232 85.8232" biastype="affine" gainprm="14.2471" biasprm="0 -14.2471 -0.907"/>
+    <general name="RightForeArm_z" joint="RightForeArm_z" ctrllimited="false" forcelimited="true" forcerange="-76.2873 76.2873" biastype="affine" gainprm="14.7072" biasprm="0 -14.7072 -0.936291"/>
+    <general name="RightHand_y" joint="RightHand_y" ctrllimited="false" forcelimited="true" forcerange="-14.3039 14.3039" biastype="affine" gainprm="44.0754" biasprm="0 -44.0754 -2.80593"/>
+    <general name="RightHand_x" joint="RightHand_x" ctrllimited="false" forcelimited="true" forcerange="-14.3039 14.3039" biastype="affine" gainprm="11.4349" biasprm="0 -11.4349 -0.727971"/>
+    <general name="RightHand_z" joint="RightHand_z" ctrllimited="false" forcelimited="true" forcerange="-14.3039 14.3039" biastype="affine" gainprm="45.5653" biasprm="0 -45.5653 -2.90078"/>
+    <general name="LeftShoulder_x" joint="LeftShoulder_x" ctrllimited="false" forcelimited="true" forcerange="-76.2873 76.2873" biastype="affine" gainprm="54.165" biasprm="0 -54.165 -3.44825"/>
+    <general name="LeftShoulder_y" joint="LeftShoulder_y" ctrllimited="false" forcelimited="true" forcerange="-76.2873 76.2873" biastype="affine" gainprm="17.3335" biasprm="0 -17.3335 -1.10349"/>
+    <general name="LeftShoulder_z" joint="LeftShoulder_z" ctrllimited="false" forcelimited="true" forcerange="-76.2873 76.2873" biastype="affine" gainprm="17.5236" biasprm="0 -17.5236 -1.11559"/>
+    <general name="LeftArm_x" joint="LeftArm_x" ctrllimited="false" forcelimited="true" forcerange="-85.8232 85.8232" biastype="affine" gainprm="34.1314" biasprm="0 -34.1314 -2.17287"/>
+    <general name="LeftArm_z" joint="LeftArm_z" ctrllimited="false" forcelimited="true" forcerange="-85.8232 85.8232" biastype="affine" gainprm="14.2417" biasprm="0 -14.2417 -0.906654"/>
+    <general name="LeftArm_y" joint="LeftArm_y" ctrllimited="false" forcelimited="true" forcerange="-85.8232 85.8232" biastype="affine" gainprm="14.258" biasprm="0 -14.258 -0.907693"/>
+    <general name="LeftForeArm_z" joint="LeftForeArm_z" ctrllimited="false" forcelimited="true" forcerange="-76.2873 76.2873" biastype="affine" gainprm="14.7367" biasprm="0 -14.7367 -0.938168"/>
+    <general name="LeftHand_y" joint="LeftHand_y" ctrllimited="false" forcelimited="true" forcerange="-14.3039 14.3039" biastype="affine" gainprm="44.0754" biasprm="0 -44.0754 -2.80593"/>
+    <general name="LeftHand_x" joint="LeftHand_x" ctrllimited="false" forcelimited="true" forcerange="-14.3039 14.3039" biastype="affine" gainprm="11.4349" biasprm="0 -11.4349 -0.727971"/>
+    <general name="LeftHand_z" joint="LeftHand_z" ctrllimited="false" forcelimited="true" forcerange="-14.3039 14.3039" biastype="affine" gainprm="45.5653" biasprm="0 -45.5653 -2.90078"/>
+    <general name="RightLeg_x" joint="RightLeg_x" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="80.5385" biasprm="0 -80.5385 -5.12724"/>
+    <general name="RightLeg_y" joint="RightLeg_y" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="198.641" biasprm="0 -198.641 -12.6459"/>
+    <general name="RightLeg_z" joint="RightLeg_z" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="80.5385" biasprm="0 -80.5385 -5.12724"/>
+    <general name="RightShin_x" joint="RightShin_x" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="198.641" biasprm="0 -198.641 -12.6459"/>
+    <general name="RightFoot_x" joint="RightFoot_x" ctrllimited="false" forcelimited="true" forcerange="-171.646 171.646" biastype="affine" gainprm="57.1302" biasprm="0 -57.1302 -3.63702"/>
+    <general name="RightFoot_y" joint="RightFoot_y" ctrllimited="false" forcelimited="true" forcerange="-171.646 171.646" biastype="affine" gainprm="57.1302" biasprm="0 -57.1302 -3.63702"/>
+    <general name="RightFoot_z" joint="RightFoot_z" ctrllimited="false" forcelimited="true" forcerange="-171.646 171.646" biastype="affine" gainprm="57.1302" biasprm="0 -57.1302 -3.63702"/>
+    <general name="RightToeBase_x" joint="RightToeBase_x" ctrllimited="false" forcelimited="true" forcerange="-28.6077 28.6077" biastype="affine" gainprm="28.5651" biasprm="0 -28.5651 -1.81851"/>
+    <general name="LeftLeg_x" joint="LeftLeg_x" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="80.5385" biasprm="0 -80.5385 -5.12724"/>
+    <general name="LeftLeg_y" joint="LeftLeg_y" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="198.641" biasprm="0 -198.641 -12.6459"/>
+    <general name="LeftLeg_z" joint="LeftLeg_z" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="80.5385" biasprm="0 -80.5385 -5.12724"/>
+    <general name="LeftShin_x" joint="LeftShin_x" ctrllimited="false" forcelimited="true" forcerange="-238.398 238.398" biastype="affine" gainprm="198.641" biasprm="0 -198.641 -12.6459"/>
+    <general name="LeftFoot_x" joint="LeftFoot_x" ctrllimited="false" forcelimited="true" forcerange="-171.646 171.646" biastype="affine" gainprm="57.1302" biasprm="0 -57.1302 -3.63702"/>
+    <general name="LeftFoot_y" joint="LeftFoot_y" ctrllimited="false" forcelimited="true" forcerange="-171.646 171.646" biastype="affine" gainprm="57.1302" biasprm="0 -57.1302 -3.63702"/>
+    <general name="LeftFoot_z" joint="LeftFoot_z" ctrllimited="false" forcelimited="true" forcerange="-171.646 171.646" biastype="affine" gainprm="57.1302" biasprm="0 -57.1302 -3.63702"/>
+    <general name="LeftToeBase_x" joint="LeftToeBase_x" ctrllimited="false" forcelimited="true" forcerange="-28.6077 28.6077" biastype="affine" gainprm="28.5651" biasprm="0 -28.5651 -1.81851"/>
+  </actuator>
+
+  <custom>
+    <text name="semantic_body_names" data="Hips Spine1 Spine2 Chest Neck1 Neck2 Head RightShoulder RightArm RightForeArm RightHand LeftShoulder LeftArm LeftForeArm LeftHand RightLeg RightShin RightFoot RightToeBase LeftLeg LeftShin LeftFoot LeftToeBase"/>
+    <text name="coordinate_system" data="+X-forward,+Y-left,+Z-up"/>
+  </custom>
+</mujoco>

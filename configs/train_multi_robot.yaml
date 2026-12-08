@@ -1,0 +1,199 @@
+# Multi-embodiment Kin-Pi training configuration (6 training humanoids + optional multi-body humans).
+# Fill in the local paths to your prepared robot MJCFs (via scripts/prepare_robot.py) and
+# retargeted reference clip directories (via scripts/retarget.py).
+
+cuda_expandable_segments: true
+policy_version: 3
+k_goal: 10
+d_pi: 256
+heads_pi: 4
+ffn_pi: 640
+layers_pi: 4
+wm_type: mlp
+wm_hidden: [2048, 2048, 2048]
+v_hidden: [512, 512, 256]
+impedance: true
+bf16: true
+compile: true
+
+collect_steps: 2
+max_ep_steps: 300
+redraw_every: 50
+redraw_slices: 3
+wm_k: 8
+wm_batch: 1024
+wm_updates: 8
+wm_updates_policy: 6
+wm_input_noise: 0.02
+wm_only_iters: 600
+horizon: 32
+horizon_ramp_iters: 320
+imag_batch: 2048
+imag_checkpoint: true
+critic_epochs: 5
+critic_minibatches: 4
+lr: 2.0e-4
+lr_pi: 2.0e-4
+critic_lr_floor: 0.30
+policy_weight_decay: 0.1
+policy_ema: 0.992
+action_noise: 0.1
+noise_free_frac: 0.25
+imp_explore_warmup: 1.0
+imp_explore_policy: 0.3
+imp_explore_hold_s: [0.3, 0.5]
+gravity_feedforward: true
+term_z_frac: 0.28
+term_tilt: 0.80
+grad_clip_wm: 1.0
+grad_clip_pi: 1.0
+grad_clamp_pi: 0.1
+grad_spike_skip: 500.0
+grad_spike_rollback: 5
+rollback_warmup_iters: 20
+grad_clip_v: 1.0
+force_supervision: false
+wm_consistency: 0.0
+max_iters: 4500
+max_minutes: 420
+lr_schedule_by: iters
+log_every: 25
+ckpt_every: 500
+seed: 0
+
+reward:
+  w_head_rot: 0.5
+  w_dof_pos: 0.4
+  w_dof_vel: 0.15
+  w_smooth: 0.3
+  w_imp_kp: 0.15
+  w_imp_zeta: 0.04
+  w_imp_raw: 0.03
+
+rigs:
+  # Replace paths below with your prepared robot XMLs and retargeted clip folders.
+  - name: unitree_g1
+    kind: robot
+    xml: data/robots/unitree_g1/body_mjw.xml
+    refs: data/refs/unitree_g1
+    froude_scales: [0.85, 1.0, 1.15]
+    worlds: 224
+    replay_steps: 400
+    weight: 0.17
+    wm_hidden: [1536, 1536, 1536]
+    pi_aug:
+      enabled: true
+      n_variants: 256
+      anchor_frac: 0.35
+      lock_frac: 0.0
+      allow_locks: false
+      mass_share_log: 0.20
+      com_L: 0.020
+      kp_log: 0.40
+      tau_log: 0.40
+      armature_log: 0.50
+
+  - name: unitree_h1_2
+    kind: robot
+    xml: data/robots/unitree_h1_2/body_mjw.xml
+    refs: data/refs/unitree_h1_2
+    froude_scales: [0.85, 1.0, 1.15]
+    worlds: 224
+    replay_steps: 400
+    weight: 0.17
+    wm_hidden: [1536, 1536, 1536]
+    pi_aug:
+      enabled: true
+      n_variants: 256
+      anchor_frac: 0.30
+      lock_frac: 0.35
+      allow_locks: true
+      mass_share_log: 0.20
+      com_L: 0.020
+      kp_log: 0.40
+      tau_log: 0.40
+      armature_log: 0.50
+
+  - name: fourier_n1
+    kind: robot
+    xml: data/robots/fourier_n1/body_mjw.xml
+    refs: data/refs/fourier_n1
+    froude_scales: [0.85, 1.0, 1.15]
+    worlds: 224
+    replay_steps: 400
+    weight: 0.17
+    wm_hidden: [1536, 1536, 1536]
+    pi_aug:
+      enabled: true
+      n_variants: 256
+      anchor_frac: 0.30
+      lock_frac: 0.35
+      allow_locks: true
+      mass_share_log: 0.20
+      com_L: 0.020
+      kp_log: 0.40
+      tau_log: 0.40
+      armature_log: 0.50
+
+  - name: apptronik_apollo
+    kind: robot
+    xml: data/robots/apptronik_apollo/body_mjw.xml
+    refs: data/refs/apptronik_apollo
+    froude_scales: [0.85, 1.0, 1.15]
+    worlds: 224
+    replay_steps: 400
+    weight: 0.17
+    wm_hidden: [1536, 1536, 1536]
+    pi_aug:
+      enabled: true
+      n_variants: 256
+      anchor_frac: 0.30
+      lock_frac: 0.35
+      allow_locks: true
+      mass_share_log: 0.20
+      com_L: 0.020
+      kp_log: 0.40
+      tau_log: 0.40
+      armature_log: 0.50
+
+  - name: unitree_h1
+    kind: robot
+    xml: data/robots/unitree_h1/body_mjw.xml
+    refs: data/refs/unitree_h1
+    froude_scales: [0.85, 1.0, 1.15]
+    worlds: 224
+    replay_steps: 400
+    weight: 0.16
+    wm_hidden: [1536, 1536, 1536]
+    pi_aug:
+      enabled: true
+      n_variants: 256
+      anchor_frac: 0.30
+      lock_frac: 0.35
+      allow_locks: true
+      mass_share_log: 0.20
+      com_L: 0.020
+      kp_log: 0.40
+      tau_log: 0.40
+      armature_log: 0.50
+
+  - name: pal_talos
+    kind: robot
+    xml: data/robots/pal_talos/body_mjw.xml
+    refs: data/refs/pal_talos
+    froude_scales: [0.85, 1.0, 1.15]
+    worlds: 224
+    replay_steps: 400
+    weight: 0.16
+    wm_hidden: [1536, 1536, 1536]
+    pi_aug:
+      enabled: true
+      n_variants: 256
+      anchor_frac: 0.30
+      lock_frac: 0.35
+      allow_locks: true
+      mass_share_log: 0.20
+      com_L: 0.020
+      kp_log: 0.40
+      tau_log: 0.40
+      armature_log: 0.50
