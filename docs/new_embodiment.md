@@ -11,7 +11,7 @@ Kin-Π requires no robot-specific joint table, no retraining, and no manual axis
 
 ---
 
-## Step 1 — Prepare the robot for 960 Hz control
+## Step 1: Prepare the robot for 960 Hz control
 
 ```bash
 python scripts/prepare_robot.py \
@@ -37,9 +37,9 @@ This creates `out/my_robot/body_mjw.xml` and `out/my_robot/rig_meta.json`:
 
 ---
 
-## Step 2 — Retarget a reference motion in Froude time
+## Step 2: Retarget a reference motion in Froude time
 
-Retarget any bundled sample clip (`assets/samples/walk.npz`, `step_turn.npz`, `charleston.npz`)—or a whole directory of clips—onto your prepared robot:
+Retarget any bundled sample clip (`assets/samples/walk.npz`, `step_turn.npz`, `charleston.npz`), or a whole directory of clips, onto your prepared robot:
 
 ```bash
 python scripts/retarget.py \
@@ -52,7 +52,7 @@ Time is automatically scaled by Froude ratio $\sqrt{L_{\text{robot}} / L_{\text{
 
 ---
 
-## Step 3 — Run zero-shot tracking
+## Step 3: Run zero-shot tracking
 
 First make sure you have downloaded the pretrained weights (`13 MB`):
 
@@ -60,7 +60,7 @@ First make sure you have downloaded the pretrained weights (`13 MB`):
 python scripts/download_weights.py
 ```
 
-Then run closed-loop 960 Hz control—either saving a side-by-side MP4 or opening the live MuJoCo viewer:
+Then run closed-loop 960 Hz control, either saving a side-by-side MP4 or opening the live MuJoCo viewer:
 
 ```bash
 # Headless rollout + side-by-side MP4 video
@@ -82,7 +82,7 @@ If automatic foot detection picks the wrong link on an unusual model, pass `--fo
 
 ---
 
-## Optional — Fine-tune on your robot
+## Optional: Fine-tune on your robot
 
 To adapt a released 13 MB checkpoint to your robot's specific dynamics or actuator latency:
 
