@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kin-Π: Physics-Normalized Policies for Zero-Shot Humanoid Control</title>
+  <title>Kin-π: Physics-Normalized Policies for Zero-Shot Humanoid Control</title>
   <meta name="description" content="Trained on 40 humans and 6 robots in under 6 hours on one RTX 4070, Kin-Pi zero-shot generalizes to 12 unseen humanoid robots spanning 16.1-171.7 kg and 12-52 DoFs.">
   <meta name="author" content="Mohamed Adjel">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Kin-Π: Physics-Normalized Policies for Zero-Shot Humanoid Control">
+  <meta property="og:title" content="Kin-π: Physics-Normalized Policies for Zero-Shot Humanoid Control">
   <meta property="og:description" content="Exact physical normalization enables zero-shot cross-embodiment humanoid whole-body control from a single GPU.">
   <meta property="og:image" content="media/candidates/disco_fever.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -31,7 +31,7 @@
     <div class="container nav-bar">
       <a href="#top" class="brand">
         <span class="brand-badge" aria-hidden="true">Π</span>
-        <span>Kin-Π</span>
+        <span>Kin-π</span>
       </a>
       <nav aria-label="Primary">
         <ul class="nav-links">
@@ -61,9 +61,9 @@
             <span class="kicker-dot" aria-hidden="true"></span>
             Zero-Shot Cross-Embodiment Humanoid Control
           </p>
-          <h1 id="paper-title">Kin-Π: Physics-Normalized Policies for Zero-Shot Humanoid Control</h1>
+          <h1 id="paper-title">Kin-π: Physics-Normalized Policies for Zero-Shot Humanoid Control</h1>
           <p class="hero-subtitle">
-            Trained on 40 humans and 6 robots in under 6 hours on one RTX 4070, Kin-Π zero-shot generalizes to 12 unseen humanoid robots spanning 16.1–171.7 kg and 12–52 active joints.
+            Trained on 40 humans and 6 robots in under 6 hours on one RTX 4070, Kin-π zero-shot generalizes to 12 unseen humanoid robots spanning 16.1–171.7 kg and 12–52 active joints.
           </p>
 
           <div class="hero-meta-row">
@@ -238,7 +238,7 @@
           <p class="section-eyebrow">Held-Out Test Set Rollouts</p>
           <h2>Zero-Shot Validation Across Diverse Motions</h2>
           <p class="section-lead">
-            Every card below shows a real 960 Hz closed-loop MuJoCo rollout on a held-out validation clip (vertical jumps, fast sprints, brisk runs, deep squats, warrior lunges, and ballet hops never seen during training) driven by the same shared Kin-Π policy.
+            Every card below shows a real 960 Hz closed-loop MuJoCo rollout on a held-out validation clip (vertical jumps, fast sprints, brisk runs, deep squats, warrior lunges, and ballet hops never seen during training) driven by the same shared Kin-π policy.
           </p>
         </div>
 
@@ -579,7 +579,7 @@
             Zero-shot motion tracking across unseen humanoids typically relies on randomly generating thousands of synthetic robots on multi-GPU clusters. Much of this gap comes from arbitrary robot-file choices: physical units, floating-base placement, and joint-axis signs. Removing these choices by construction lets one 3.25M-parameter Transformer trained on 40 humans and 6 robots (under 6 hours on one RTX 4070) transfer zero-shot to new humanoids without fine-tuning.
           </p>
           <p>
-            Our policy, Kin-Π, combines four physics normalizations: automatic pelvis re-rooting, dimensionless Buckingham-Π scaling, exact joint-axis sign symmetry, and kinematic-tree attention with random joint locking. We validate zero-shot transfer in MuJoCo across 12 unseen humanoid robots (16.1–171.7 kg, 12–32 DoFs), 9 unseen humans, and the 6 training robots, while documenting tilted-hip AgiBot X1 as a known failure boundary.
+            Our policy, Kin-π, combines four physics normalizations: automatic pelvis re-rooting, dimensionless Buckingham-Π scaling, exact joint-axis sign symmetry, and kinematic-tree attention with random joint locking. We validate zero-shot transfer in MuJoCo across 12 unseen humanoid robots (16.1–171.7 kg, 12–32 DoFs), 9 unseen humans, and the 6 training robots, while documenting tilted-hip AgiBot X1 as a known failure boundary.
           </p>
           <p>
             Across the 12 unseen robots, the base policy achieves <strong>92.4%</strong> no-fall completion and <strong>78.1%</strong> strict pose tracking on our 24-clip suite, while completing 100% of clips on Unitree G1. Scaling training to 1,168 clean clips lifts 100-clip performance across the 12 unseen robots to <strong>95.0%</strong> no-fall and <strong>83.7%</strong> strict tracking, completing all 30 s walking trials. Two hours of noise-and-delay fine-tuning raises unseen-robot completion under 33.3 ms command delay with noise and pushes by <strong>+32.5 percentage points</strong>, at a modest clean-tracking cost.
@@ -597,7 +597,7 @@
           <p class="section-eyebrow">Method</p>
           <h2>Four Exact Physics Normalizations Inside a 3.25M Transformer</h2>
           <p class="section-lead">
-            Instead of asking a policy to memorize metric units, arbitrary URDF axis conventions, or specific joint counts from thousands of synthetic bodies, Kin-Π canonicalizes every floating-base humanoid by construction before a single attention layer runs.
+            Instead of asking a policy to memorize metric units, arbitrary URDF axis conventions, or specific joint counts from thousands of synthetic bodies, Kin-π canonicalizes every floating-base humanoid by construction before a single attention layer runs.
           </p>
         </div>
 
@@ -607,7 +607,7 @@
               type="button"
               class="figure-trigger"
               data-lightbox-src="assets/figures/fig2_architecture.png"
-              data-lightbox-title="Figure 2: The Five-Stage Kin-Π Pipeline"
+              data-lightbox-title="Figure 2: The Five-Stage Kin-π Pipeline"
               data-lightbox-alt="Five-stage Kin-Pi pipeline diagram showing LCA pelvis re-rooting, Buckingham-Pi scaling, Z2^N sign-invariant lift, kinematic-tree Transformer with parent-bypass locking, and 960 Hz variable-impedance control."
               data-lightbox-caption="Any floating-base humanoid passes through (1) automatic least-common-ancestor pelvis re-rooting, (2) dimensionless Buckingham-Π (M, L, g) scaling, and (3) exact sign-invariant encoding (Z₂^N). A shared 4-layer, 3.25M-parameter Transformer (4) applies kinematic-tree attention biases over active joints before projecting 3D target vectors onto joint axes aᵢ for a 960 Hz variable-impedance controller (5)."
               aria-label="Expand Figure 2: Five-stage Kin-Pi architecture diagram"
@@ -626,15 +626,15 @@
           </div>
           <div class="figure-footer">
             <figcaption>
-              <strong>The five-stage Kin-Π pipeline.</strong> Per-topology MLP world models and auxiliary critics exist only during model-based training (under 6 h on one RTX 4070) and are discarded at deployment.
+              <strong>The five-stage Kin-π pipeline.</strong> Per-topology MLP world models and auxiliary critics exist only during model-based training (under 6 h on one RTX 4070) and are discarded at deployment.
             </figcaption>
             <button
               type="button"
               class="btn btn--subtle"
               data-lightbox-src="assets/figures/fig2_architecture.png"
-              data-lightbox-title="Figure 2: The Five-Stage Kin-Π Pipeline"
+              data-lightbox-title="Figure 2: The Five-Stage Kin-π Pipeline"
               data-lightbox-alt="Five-stage Kin-Pi pipeline diagram."
-              data-lightbox-caption="Full-resolution architecture overview of Kin-Π."
+              data-lightbox-caption="Full-resolution architecture overview of Kin-π."
             >
               Expand diagram
             </button>
@@ -646,7 +646,7 @@
             <span class="pillar-step pillar-step--blue">01 · Topology Root</span>
             <h3>Automatic LCA Pelvis Re-Rooting</h3>
             <p>
-              Models such as Booster T1 place the floating base at the upper torso, distorting root tracking and downstream masses. At load time, Kin-Π finds the least common ancestor (LCA) of the left and right feet, reverses torso-to-pelvis edges without editing XML files, and recomputes downstream masses and effective inertias.
+              Models such as Booster T1 place the floating base at the upper torso, distorting root tracking and downstream masses. At load time, Kin-π finds the least common ancestor (LCA) of the left and right feet, reverses torso-to-pelvis edges without editing XML files, and recomputes downstream masses and effective inertias.
             </p>
             <div class="pillar-formula">pelvis = LCA(foot_L, foot_R) → recompute m_sub, I_eff</div>
           </article>
@@ -753,7 +753,7 @@
               data-lightbox-src="assets/figures/fig3_ablations.png"
               data-lightbox-title="Figure 3: Controlled Ablation Results Across Unseen Humanoids"
               data-lightbox-alt="Bar chart and per-robot heatmap showing Kin-Pi outperforming all ablations across unseen humanoids, isolating failure modes for Buckingham-Pi, tree attention and joint locking, Z2^N sign symmetry, pelvis re-rooting, and human-only training."
-              data-lightbox-caption="(a) Removing any normalization degrades Kin-Π zero-shot completion on unseen robots from new manufacturers, while open-loop Zero-Action PD scores 0.0% on all 28 bodies (inset: Booster T1 re-rooting drops 83.3% → 66.7% when disabled). (b) Per-robot strict passes out of 24 isolate each failure mode in red boxes."
+              data-lightbox-caption="(a) Removing any normalization degrades Kin-π zero-shot completion on unseen robots from new manufacturers, while open-loop Zero-Action PD scores 0.0% on all 28 bodies (inset: Booster T1 re-rooting drops 83.3% → 66.7% when disabled). (b) Per-robot strict passes out of 24 isolate each failure mode in red boxes."
               aria-label="Expand Figure 3: Controlled ablation results"
             >
               <picture>
@@ -804,7 +804,7 @@
               </thead>
               <tbody>
                 <tr class="row-hero">
-                  <th scope="row">Kin-Π (Full Policy)</th>
+                  <th scope="row">Kin-π (Full Policy)</th>
                   <td data-label="Robots unseen at training (12)" class="col-highlight"><span class="best">92.4</span> / <span class="best">78.1</span> / <span class="best">11.24</span></td>
                   <td data-label="Unseen humans (9)"><span class="best">99.1</span> / <span class="best">92.6</span> / 8.02</td>
                   <td data-label="Robots seen at training (6)">97.9 / 88.9 / 7.94</td>
@@ -983,7 +983,7 @@
           <p class="section-eyebrow">Citation</p>
           <h2 id="bibtex-heading">BibTeX</h2>
           <p class="section-lead">
-            If you find Kin-Π useful in your research, please cite the preprint:
+            If you find Kin-π useful in your research, please cite the preprint:
           </p>
         </div>
 
@@ -996,7 +996,7 @@
             </div>
           </div>
           <pre role="region" aria-labelledby="bibtex-heading" tabindex="0"><code id="bibtex-code">@misc{adjel2026kinpi,
-  title   = {Kin-$\Pi$: Physics-Normalized Policies for Zero-Shot Humanoid Control},
+  title   = {Kin-$\pi$: Physics-Normalized Policies for Zero-Shot Humanoid Control},
   author  = {Mohamed Adjel},
   year    = {2026},
   note    = {NaturalPad, preprint (coming soon)}
@@ -1016,7 +1016,7 @@
           </picture>
         </a>
         <div class="footer-credit">
-          <div><strong>Kin-Π</strong> · Mohamed Adjel · NaturalPad (<a href="mailto:mohamed.adjel@naturalpad.fr">mohamed.adjel@naturalpad.fr</a>)</div>
+          <div><strong>Kin-π</strong> · Mohamed Adjel · NaturalPad (<a href="mailto:mohamed.adjel@naturalpad.fr">mohamed.adjel@naturalpad.fr</a>)</div>
           <div class="footer-license">Dance choreography animations: Motion Data by <a href="https://bones.studio/" target="_blank" rel="noopener noreferrer">Bones Studio</a>.</div>
         </div>
       </div>
