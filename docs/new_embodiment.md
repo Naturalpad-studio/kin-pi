@@ -1,6 +1,6 @@
-# Trying Kin-Π on a New Humanoid Embodiment
+# Trying Kin-π on a New Humanoid Embodiment
 
-Kin-Π requires no robot-specific joint table, no retraining, and no manual axis flipping. Any floating-base humanoid MJCF (or MuJoCo-loadable URDF) runs zero-shot in three steps.
+Kin-π requires no robot-specific joint table, no retraining, and no manual axis flipping. Any floating-base humanoid MJCF (or MuJoCo-loadable URDF) runs zero-shot in three steps.
 
 ## Prerequisites on your robot file
 
@@ -97,4 +97,4 @@ python scripts/train.py \
   --device cuda:0
 ```
 
-Fresh per-topology world models and critics initialize automatically while preserving the pretrained Kin-Π policy and input normalizers.
+Fresh per-topology world models and critics initialize automatically while preserving the pretrained Kin-π policy and input normalizers.

@@ -2,7 +2,7 @@
   <img src="assets/naturalpad-logo.png" alt="NaturalPad" width="88">
 </p>
 
-<h1 align="center">Kin-Π</h1>
+<h1 align="center">Kin-π</h1>
 
 <p align="center">
   <strong>Physics-Normalized Policies for Zero-Shot Humanoid Control</strong><br>
@@ -32,7 +32,7 @@
 
 ## Overview
 
-Trained on 40 humans and 6 robots in under 6 hours on a single RTX 4070 (12 GiB), **Kin-Π** is a 3.25M-parameter kinematic-tree Transformer that zero-shot generalizes to 12 unseen humanoid robots spanning 16.1 to 171.7 kg and 12 to 52 active joints across walking, running, sprints, vertical jumps, squats, warrior lunges, and dancing. Rather than brute-forcing thousands of synthetic robots, Kin-Π removes four arbitrary URDF/MJCF discrepancies by construction:
+Trained on 40 humans and 6 robots in under 6 hours on a single RTX 4070 (12 GiB), **Kin-π** is a 3.25M-parameter kinematic-tree Transformer that zero-shot generalizes to 12 unseen humanoid robots spanning 16.1 to 171.7 kg and 12 to 52 active joints across walking, running, sprints, vertical jumps, squats, warrior lunges, and dancing. Rather than brute-forcing thousands of synthetic robots, Kin-π removes four arbitrary URDF/MJCF discrepancies by construction:
 
 1. **Automatic LCA Pelvis Re-Rooting:** canonicalizes torso-rooted robots (e.g. Booster T1) at load time without editing XML files.
 2. **Dimensionless Buckingham-Π `(M, L, g)` Scaling:** aligns 16.1 kg to 171.7 kg robots at matched Froude numbers.
@@ -80,13 +80,13 @@ All checkpoints are published under [Releases (`v1.0.0`)](https://github.com/Nat
 
 | Model | File | Size | Training | 12 Unseen Robots (No-Fall / Strict) | Best For |
 |---|---|---:|---|---|---|
-| **Kin-Π Scaled** *(default)* | `kinpi_scaled.pt` | 13 MB | 1,168 clean clips (10.8 h, 1× RTX 4070) | **95.0% / 83.7%** *(100 clips)* | General zero-shot tracking & demos |
-| **Kin-Π Sim2Real-FT** | `kinpi_sim2real.pt` | 13 MB | +2 h noise & 33.3 ms lag fine-tuning | **95.4% / 82.0%** *(+32.5 pp stress)* | Noisy sensors, command lag & pushes |
-| **Kin-Π Base** | `kinpi_base.pt` | 13 MB | 230 clips (< 6 h, 1× RTX 4070) | **92.4% / 78.1%** *(24 clips)* | Reproducing single-GPU base training |
+| **Kin-π Scaled** *(default)* | `kinpi_scaled.pt` | 13 MB | 1,168 clean clips (10.8 h, 1× RTX 4070) | **95.0% / 83.7%** *(100 clips)* | General zero-shot tracking & demos |
+| **Kin-π Sim2Real-FT** | `kinpi_sim2real.pt` | 13 MB | +2 h noise & 33.3 ms lag fine-tuning | **95.4% / 82.0%** *(+32.5 pp stress)* | Noisy sensors, command lag & pushes |
+| **Kin-π Base** | `kinpi_base.pt` | 13 MB | 230 clips (< 6 h, 1× RTX 4070) | **92.4% / 78.1%** *(24 clips)* | Reproducing single-GPU base training |
 
 ---
 
-## Try Kin-Π on Your Own Robot
+## Try Kin-π on Your Own Robot
 
 See the concise step-by-step guide in **[docs/new_embodiment.md](docs/new_embodiment.md)**. In short:
 
@@ -97,7 +97,7 @@ python scripts/prepare_robot.py --xml path/to/robot.xml --out out/my_robot
 # 2. Retarget a sample human motion in Froude time (no joint map needed)
 python scripts/retarget.py --robot out/my_robot/body_mjw.xml --clip assets/samples/walk.npz --out out/my_robot/walk.npz
 
-# 3. Run zero-shot Kin-Π tracking
+# 3. Run zero-shot Kin-π tracking
 python scripts/demo.py --checkpoint checkpoints/kinpi_scaled.pt --robot out/my_robot/body_mjw.xml --ref out/my_robot/walk.npz --video out/my_robot/demo.mp4
 ```
 
@@ -136,7 +136,7 @@ Preprint coming soon:
 
 ```bibtex
 @misc{adjel2026kinpi,
-  title   = {Kin-$\Pi$: Physics-Normalized Policies for Zero-Shot Humanoid Control},
+  title   = {Kin-$\pi$: Physics-Normalized Policies for Zero-Shot Humanoid Control},
   author  = {Mohamed Adjel},
   year    = {2026},
   note    = {NaturalPad, preprint (coming soon)}
@@ -147,7 +147,7 @@ Preprint coming soon:
 
 ## Acknowledgments
 
-Kin-Π builds upon and thanks the authors of:
+Kin-π builds upon and thanks the authors of:
 
 - [SuperMimic](https://github.com/HybridRobotics/supermimic) (differentiable world-model policy training)
 - [ImpedanceMimic](https://github.com/ImpedanceMimic/ImpedanceMimic) (variable-impedance PD action space)
